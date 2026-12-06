@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-05T19:58:18.809Z",
+  "updatedAt": "2026-12-06T01:35:41.288Z",
   "totalMembers": 47,
   "trialCount": 0,
   "guildName": "P-B x Phantom Bloodline",
   "guildIcon": "https://cdn.discordapp.com/icons/1206571308456878100/e1cc24c334d945424b974f52ba89e727.webp?size=128",
   "approximateMemberCount": 243,
-  "approximatePresenceCount": 71,
+  "approximatePresenceCount": 38,
   "ranks": [
     {
       "id": "1414318647836676146",
@@ -209,6 +209,13 @@
       "emoji": "🤝",
       "members": [
         {
+          "id": "1421499987724075109",
+          "username": "inim3ne",
+          "displayName": "P-B x ✧･ﾟ: *𝐸𝒮𝒯𝒪𝒩𝐼𝒜* :･ﾟ✧",
+          "avatar": "https://cdn.discordapp.com/avatars/1421499987724075109/7e9a1a7e0f0c5a893688d4782b0f9a49.webp?size=64",
+          "isTrial": false
+        },
+        {
           "id": "846446507217649714",
           "username": "black_leon1325",
           "displayName": "P-B x 2 Steine 2 Beine",
@@ -276,13 +283,6 @@
           "username": "armandamilk3_87815",
           "displayName": "P-B x Enzo5",
           "avatar": "https://cdn.discordapp.com/avatars/1139842810187620352/7297c3f13bb89f364813b34e54872a56.webp?size=64",
-          "isTrial": false
-        },
-        {
-          "id": "1421499987724075109",
-          "username": "inim3ne",
-          "displayName": "P-B x ESTONIA",
-          "avatar": "https://cdn.discordapp.com/avatars/1421499987724075109/7e9a1a7e0f0c5a893688d4782b0f9a49.webp?size=64",
           "isTrial": false
         },
         {
