@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-08T12:53:46.654Z",
-  "totalMembers": 47,
+  "updatedAt": "2026-12-08T23:55:47.860Z",
+  "totalMembers": 48,
   "trialCount": 0,
   "guildName": "P-B x Phantom Bloodline",
   "guildIcon": "https://cdn.discordapp.com/icons/1206571308456878100/e1cc24c334d945424b974f52ba89e727.webp?size=128",
-  "approximateMemberCount": 243,
-  "approximatePresenceCount": 43,
+  "approximateMemberCount": 244,
+  "approximatePresenceCount": 44,
   "ranks": [
     {
       "id": "1414318647836676146",
@@ -84,9 +84,16 @@
           "displayName": "P-B x o_o",
           "avatar": "https://cdn.discordapp.com/avatars/610457756306112525/cab1a9f0fee2acfd623d7572e931a7df.webp?size=64",
           "isTrial": false
+        },
+        {
+          "id": "232937263221178371",
+          "username": "shaney1995",
+          "displayName": "SHANEY",
+          "avatar": "https://cdn.discordapp.com/avatars/232937263221178371/dba42fc6e6be6720be0238d7d75582ac.webp?size=64",
+          "isTrial": false
         }
       ],
-      "count": 2
+      "count": 3
     },
     {
       "id": "1393326656021729360",
