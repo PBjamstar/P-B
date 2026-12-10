@@ -53,30 +53,39 @@ async function readJsonWithRetry(refetchFn, maxAttempts = 4) {
 const TOKEN = process.env.DISCORD_TOKEN;
 const GUILD_ID = process.env.GUILD_ID;
 
-const ROLE_MAP = {
-  '1414318647836676146': { name: 'Founder',             emoji: '👑', order: 1 },
-  '1393326324927697017': { name: 'Manager',             emoji: '🎩', order: 2 },
-  '1393326479592521728': { name: 'Boss',                emoji: '🔱', order: 3 },
-  '1393326540028252210': { name: 'Head of Recruitment', emoji: '🎯', order: 4 },
-  '1393326980006678669': { name: 'Bloodline Staff',     emoji: '🩸', order: 5 },
-  '1393326608621895851': { name: 'Senior Capo',         emoji: '⚔️', order: 6 },
-  '1393326656021729360': { name: 'Caporegime',          emoji: '🗡️', order: 7 },
-  '1393350418683396198': { name: 'Recruiter',           emoji: '📋', order: 8 },
-  '1393326769725247710': { name: 'Lieutenant',          emoji: '🎖️', order: 9 },
-  '1393326818576040058': { name: 'Soldier',             emoji: '💂', order: 10 },
-  '1393326848498209009': { name: 'Associate',           emoji: '🤝', order: 11 },
-  '1393326878315516045': { name: 'Trial',               emoji: '⏳', order: 12 },
-};
-
-const PB_MEMBER_ROLE_ID = '1393326899559661588';
-const STAFF_ROLE_IDS = [
-  '1414318647836676146',
-  '1393326324927697017',
-  '1393326479592521728',
-  '1393326540028252210',
-  '1393326980006678669',
+// The team and the P-B VIP group. Roles are matched by ID where the ID has never changed, and by name for the newer job roles
+// (their IDs are only known to the bot). The names shown on the site are the ones written here, so renaming a role in Discord is safe.
+const PB_MEMBER_ROLE_ID = '1393326899559661588'; // P-B VIP
+const TIERS = [
+  { id: '1414318647836676146', name: 'Founder',          emoji: '👑', order: 1,  staff: true },
+  { id: '1393326324927697017', name: 'Manager',          emoji: '🎩', order: 2,  staff: true },
+  { id: '1393326479592521728', name: 'Supporting Staff', emoji: '🔱', order: 3,  staff: true },
+  { id: '1393326540028252210', name: 'Head Promoter',    emoji: '🎯', order: 4,  staff: true },
+  { byName: 'moderator',       name: 'Moderator',        emoji: '🛡️', order: 5,  staff: true },
+  { id: '1393350418683396198', name: 'Promoter',         emoji: '📋', order: 6,  staff: true },
+  { byName: 'events',          name: 'Events',           emoji: '🎉', order: 7,  staff: true },
+  { byName: 'streamersupport', name: 'Streamer Support', emoji: '🎥', order: 8,  staff: true },
+  { byName: 'trialmoderator',  name: 'Trial Moderator',  emoji: '🔰', order: 9,  staff: true },
+  { byName: 'trialstaff',      name: 'Trial Staff',      emoji: '🔰', order: 10, staff: true },
+  // every staff member holds this umbrella role, so it only shows for staff who have no job role yet
+  { id: '1393326980006678669', name: 'Staff',            emoji: '🩸', order: 11, staff: true },
+  { id: PB_MEMBER_ROLE_ID,     name: 'P-B VIP',          emoji: '🩸', order: 12, staff: false },
 ];
-const TRIAL_ROLE_ID     = '1393326878315516045';
+const plainName = s => String(s || '').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
+
+/** roleId → tier, built from the server's real roles. */
+function buildRoleMap(roles) {
+  const map = {};
+  for (const tier of TIERS) {
+    const role = tier.id
+      ? roles.find(r => r.id === tier.id)
+      : roles.find(r => !r.managed && plainName(r.name) === tier.byName);
+    if (role) map[role.id] = tier;
+  }
+  return map;
+}
+let ROLE_MAP = {};
+let STAFF_ROLE_IDS = [];
 
 // Default Discord avatar index — must use BigInt for snowflake precision
 function defaultAvatarIndex(userId) {
@@ -118,6 +127,20 @@ async function fetchAllMembers() {
   return members;
 }
 
+async function fetchRoles() {
+  return readJsonWithRetry(() => fetch(
+    `https://discord.com/api/v10/guilds/${GUILD_ID}/roles`,
+    { headers: { Authorization: `Bot ${TOKEN}`, 'Accept-Encoding': 'identity' } }
+  ));
+}
+
+async function fetchChannels() {
+  return readJsonWithRetry(() => fetch(
+    `https://discord.com/api/v10/guilds/${GUILD_ID}/channels`,
+    { headers: { Authorization: `Bot ${TOKEN}`, 'Accept-Encoding': 'identity' } }
+  ));
+}
+
 async function fetchGuild() {
   return readJsonWithRetry(() => fetch(
     `https://discord.com/api/v10/guilds/${GUILD_ID}?with_counts=true`,
@@ -128,7 +151,10 @@ async function fetchGuild() {
 async function main() {
   console.log('Fetching Discord data...');
 
-  const [allMembers, guild] = await Promise.all([fetchAllMembers(), fetchGuild()]);
+  const [allMembers, guild, guildRoles] = await Promise.all([fetchAllMembers(), fetchGuild(), fetchRoles()]);
+  ROLE_MAP = buildRoleMap(guildRoles);
+  STAFF_ROLE_IDS = Object.entries(ROLE_MAP).filter(([, t]) => t.staff).map(([id]) => id);
+  console.log(`Matched ${Object.keys(ROLE_MAP).length} of ${TIERS.length} team and VIP roles`);
 
   console.log(`Total members fetched from API: ${allMembers.length}`);
 
@@ -140,6 +166,7 @@ async function main() {
     !m.user.bot &&
     (m.roles.some(r => ALL_RANK_ROLE_IDS.has(r)) || m.roles.includes(PB_MEMBER_ROLE_ID))
   );
+  const vipCount = allMembers.filter(m => !m.user.bot && m.roles.includes(PB_MEMBER_ROLE_ID)).length;
 
   console.log(`P-B members found: ${pbMembers.length}`);
 
@@ -168,7 +195,7 @@ async function main() {
       username: member.user.username,
       displayName: member.nick || member.user.global_name || member.user.username,
       avatar: avatarUrl(member),
-      isTrial: member.roles.includes(TRIAL_ROLE_ID),
+      isTrial: false,
     };
 
     if (highestRole) {
@@ -185,7 +212,7 @@ async function main() {
     ranked[roleId].sort((a, b) => a.displayName.localeCompare(b.displayName));
   }
 
-  const trialCount = ranked[TRIAL_ROLE_ID]?.length || 0;
+  const trialCount = 0; // the trial stage is retired; kept so older pages do not break
   const activeRanksCount = Object.values(ranked).filter(arr => arr.length > 0).length;
 
   console.log(`Active trials: ${trialCount}`);
@@ -196,7 +223,7 @@ async function main() {
 
   const roster = {
     updatedAt: new Date().toISOString(),
-    totalMembers: pbMembers.length,
+    totalMembers: vipCount,
     trialCount,
     guildName: guild.name,
     guildIcon: guild.icon
@@ -222,14 +249,28 @@ async function main() {
 
   const stats = {
     updatedAt: new Date().toISOString(),
-    totalMembers: pbMembers.length,
+    totalMembers: vipCount,
     trialCount,
+    staffCount: allMembers.filter(m => !m.user.bot && m.roles.some(r => STAFF_ROLE_IDS.includes(r))).length,
     activeRanks: activeRanksCount,
     onlineCount: guild.approximate_presence_count || 0,
     totalServerCount: guild.approximate_member_count || 0,
   };
   fs.writeFileSync('data/stats.json', JSON.stringify(stats, null, 2));
   console.log('✅ Stats saved');
+
+  // ── Streamers (members with the Streamer role: they chose to apply and staff approved them) ──
+  try {
+    const streamerRole = guildRoles.find(r => !r.managed && plainName(r.name) === 'streamer');
+    const streamers = streamerRole ? allMembers.filter(m => !m.user.bot && m.roles.includes(streamerRole.id)).map(m => ({
+      name: m.nick || m.user.global_name || m.user.username, avatar: avatarUrl(m)
+    })).sort((a, b) => a.name.localeCompare(b.name)) : [];
+    fs.writeFileSync('data/streamers.json', JSON.stringify(streamers, null, 2));
+    console.log(`✅ Streamers saved: ${streamers.length}`);
+  } catch (err) {
+    console.warn('⚠️ Streamers export failed:', err.message);
+    fs.writeFileSync('data/streamers.json', JSON.stringify([], null, 2));
+  }
 
   // ── Staff JSON ────────────────────────────────────────────────────────────
   const staffRoleSet = new Set(STAFF_ROLE_IDS);
@@ -348,8 +389,12 @@ function readStore(pins, name) {
 }
 
 async function exportNews() {
-  const NEWS_CHANNEL_ID = '1211108754091810876';
+  // The news comes from #announcements (found by name, so it keeps working if the channel is moved or renamed with emoji)
   try {
+    const channels = await fetchChannels();
+    const announceCh = channels.find(c => (c.type === 0 || c.type === 5) && plainName(c.name) === 'announcements');
+    if (!announceCh) throw new Error('no #announcements channel found');
+    const NEWS_CHANNEL_ID = announceCh.id;
     const messages = await fetchChannelMessages(NEWS_CHANNEL_ID, 30);
     const news = messages
       .filter(m => !m.author.bot || m.embeds.length > 0)
@@ -511,6 +556,7 @@ async function exportDonations(allMembers) {
       updatedAt: new Date().toISOString(),
       memberCount: statsRaw.totalMembers || 0,
       trialCount: statsRaw.trialCount || 0,
+      staffCount: statsRaw.staffCount || 0,
       totalServerMembers: statsRaw.totalServerCount || 0,
       lastRosterUpdate: statsRaw.updatedAt || new Date().toISOString(),
       blacklistCount,

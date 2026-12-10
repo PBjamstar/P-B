@@ -1,37 +1,5 @@
 [
-  {
-    "name": "P-B x jamstar OG",
-    "rank": "Founder",
-    "emoji": "👑",
-    "avatar": "https://cdn.discordapp.com/avatars/396059469337067522/b9b79c45fdb1bad114ef57b2871eafcf.webp?size=64",
-    "order": 1
-  },
-  {
-    "name": "P-B x Areebo OG",
-    "rank": "Founder",
-    "emoji": "👑",
-    "avatar": "https://cdn.discordapp.com/avatars/870010056576475236/54b2c1536ea391571794ab4d52cd3907.webp?size=64",
-    "order": 1
-  },
-  {
-    "name": "P-B x Squ4ty OG",
-    "rank": "Manager",
-    "emoji": "🎩",
-    "avatar": "https://cdn.discordapp.com/avatars/755766386826936340/683c52685fadb93507c1da8bebc9c4a5.webp?size=64",
-    "order": 2
-  },
-  {
-    "name": "P-B x lucaf2850 - 🕊️ DYNAMIX🕊️",
-    "rank": "Boss",
-    "emoji": "🔱",
-    "avatar": "https://cdn.discordapp.com/avatars/518084411342848000/d211bc5537a7c1359bff6c6e8af0d3a9.webp?size=64",
-    "order": 3
-  },
-  {
-    "name": "𝙋-𝘽 𝙭 𝙏𝙬𝙞𝙕𝙯𝙮💎",
-    "rank": "Boss",
-    "emoji": "🔱",
-    "avatar": "https://cdn.discordapp.com/avatars/1396456833333465268/90f8fece0194b49ae017ebc57054fae2.webp?size=64",
-    "order": 3
-  }
+  { "name": "jamstar", "rank": "Founder", "emoji": "👑", "avatar": "" },
+  { "name": "Squ4ty", "rank": "Manager", "emoji": "🎩", "avatar": "" },
+  { "name": "Staff Member", "rank": "Bloodline Staff", "emoji": "🩸", "avatar": "" }
 ]

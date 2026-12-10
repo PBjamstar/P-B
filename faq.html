@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FAQ — Phantom Bloodline</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
 :root {
   --blood: #7a0000;
@@ -102,56 +104,57 @@ body::after { content:''; position:fixed; inset:0; background-image:url("data:im
 .faq-item[open] summary::after { content: '\2212'; }
 .faq-a { padding: 0 1.6rem 1.4rem; color: var(--bone); line-height: 1.8; font-size: 1.05rem; }
 .faq-a a { color: var(--gold); }
-</style><link rel="stylesheet" href="upgrade.css?v=5">
-<link rel="stylesheet" href="pb.css?v=6">
+</style><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="upgrade.css?v=5">
 </head>
 <body>
 <div id="scroll-progress"></div>
 <img class="watermark" src="logo.png" alt="" aria-hidden="true">
 <div id="cursor"></div><div id="cursor-ring"></div>
-<nav id="nav" aria-label="Main">
-  <a href="index.html#top" class="nav-brand">Phantom Bloodline</a>
+<nav id="nav">
+  <a href="index.html" class="nav-brand">PHANTOM BLOODLINE</a>
   <ul class="nav-links">
-    <li><a href="index.html#games">Games</a></li>
-    <li><a href="index.html#creators">Creators</a></li>
+    <li><a href="index.html#about">About</a></li>
+    <li><a href="index.html#leaderboard">Leaderboard</a></li>
+    <li><a href="index.html#timeline">History</a></li>
     <li><a href="index.html#news">News</a></li>
-    <li><a href="index.html#crew">Crew</a></li>
+    <li><a href="https://discord.gg/Pn7WB4ktjn">Discord</a></li>
     <li><a href="index.html#rules">Rules</a></li>
+    <li><a href="index.html#ranks">Team</a></li>
+    <li><a href="index.html#staff">Staff</a></li>
+    <li><a href="roster.html">Roster</a></li>
     <li class="nav-more-wrap">
-      <button type="button" class="nav-more-trigger" aria-haspopup="true">More</button>
+      <span class="nav-more-trigger">More</span>
       <div class="mega-menu">
-        <a href="index.html#ranks">Ranks</a>
-        <a href="index.html#staff">Staff</a>
-        <a href="roster.html">Roster</a>
-        <a href="former-members.html">Alumni</a>
-        <a href="news.html">Announcements</a>
-        <a href="faq.html">FAQ</a>
-        <a href="status.html">Bot status</a>
-        <a href="crew-stats.html">Crew stats</a>
-        <a href="blacklist.html">Blacklist</a>
-        <a href="appeal.html">Appeal</a>
+        <a href="blacklist.html">🚫 Blacklist</a>
+        <a href="former-members.html">🎖️ Alumni</a>
+        <a href="news.html">📰 Announcements</a>
+        <a href="status.html">⚙️ Bot Status</a>
+        <a href="appeal.html">📋 Appeal</a>
+        <a href="faq.html">❓ FAQ</a>
+        <a href="stats.html">📊 Stats</a>
       </div>
     </li>
-    <li><a href="apply.html" class="cta ghost">Join the crew</a></li>
-    <li><a href="https://discord.gg/Pn7WB4ktjn" target="_blank" rel="noopener" class="cta">Join the Discord</a></li>
+    <li><a href="apply.html" class="cta">Join P-B VIP</a></li>
+    <li><a href="https://discord.gg/Pn7WB4ktjn" target="_blank" class="cta">Join Us</a></li>
   </ul>
-  <button class="nav-hamburger" id="hamburger" onclick="toggleMobileMenu()" aria-label="Menu" aria-expanded="false">
+  <button class="nav-hamburger" id="hamburger" onclick="toggleMobileMenu()" aria-label="Menu">
     <span></span><span></span><span></span>
   </button>
 </nav>
 <div class="mobile-menu" id="mobile-menu">
-  <a href="index.html#games" onclick="closeMobileMenu()">Games</a>
-  <a href="index.html#creators" onclick="closeMobileMenu()">Creators</a>
-  <a href="index.html#news" onclick="closeMobileMenu()">News</a>
-  <a href="index.html#crew" onclick="closeMobileMenu()">Crew</a>
-  <a href="index.html#rules" onclick="closeMobileMenu()">Rules</a>
-  <a href="faq.html" class="sub">FAQ</a>
-  <a href="roster.html" class="sub">Roster</a>
-  <a href="news.html" class="sub">Announcements</a>
-  <a href="former-members.html" class="sub">Alumni</a>
-  <a href="blacklist.html" class="sub">Blacklist &amp; appeal</a>
-  <a href="apply.html" class="cta" style="background:transparent;border:2px solid var(--line)">Join the crew</a>
-  <a href="https://discord.gg/Pn7WB4ktjn" target="_blank" rel="noopener" class="cta" style="margin-top:.6rem">Join the Discord</a>
+  <a href="index.html" onclick="closeMobileMenu()">Home</a>
+  <a href="roster.html" onclick="closeMobileMenu()">Roster</a>
+  <a href="blacklist.html" onclick="closeMobileMenu()">Blacklist</a>
+  <a href="former-members.html" onclick="closeMobileMenu()">Alumni</a>
+  <a href="news.html" onclick="closeMobileMenu()">Announcements</a>
+  <a href="status.html" onclick="closeMobileMenu()">Status</a>
+  <a href="appeal.html" onclick="closeMobileMenu()">Appeal</a>
+  <a href="faq.html" onclick="closeMobileMenu()">FAQ</a>
+  <a href="stats.html" onclick="closeMobileMenu()">Stats</a>
+  <a href="apply.html" class="cta" onclick="closeMobileMenu()">Join P-B VIP</a>
+  <a href="https://discord.gg/Pn7WB4ktjn" target="_blank" class="cta" onclick="closeMobileMenu()">Join Us</a>
 </div>
 
 <div class="page-hero">
@@ -162,17 +165,18 @@ body::after { content:''; position:fixed; inset:0; background-image:url("data:im
 
 <div class="wrap">
   <div class="faq-list">
-    <details class="faq-item"><summary>How do I join Phantom Bloodline?</summary><div class="faq-a">Join our <a href="https://discord.gg/Pn7WB4ktjn" target="_blank" rel="noopener">Discord</a> &mdash; everyone is welcome and you do not need to apply. If you want to join the <strong>crew</strong>, fill in the <a href="apply.html">application</a> on this site. Leadership reads every application and replies on Discord, so keep your DMs open.</div></details>
-    <details class="faq-item"><summary>What happens after I'm accepted?</summary><div class="faq-a">New members start on trial. Rank is earned through loyalty, conduct and dedication, so activity and attitude decide how fast you move up. The full ladder is on the <a href="index.html#ranks">homepage</a>.</div></details>
+    <details class="faq-item"><summary>How do I join Phantom Bloodline?</summary><div class="faq-a">Join our <a href="https://discord.gg/Pn7WB4ktjn" target="_blank" rel="noopener">Discord</a> &mdash; everyone is welcome and you do not need to apply. If you want to join <strong>P-B VIP</strong>, our members-only group, press the Join button in the Application channel on Discord or fill in the <a href="apply.html">application</a> on this site. A promoter reads every application and replies on Discord, so keep your DMs open.</div></details>
+    <details class="faq-item"><summary>What is P-B VIP?</summary><div class="faq-a">P-B VIP is the members-only group for people who want to play together long-term. You get access to the VIP section of the Discord, with its own chat, voice rooms and events. It is for adults (18+), and you apply once and a promoter reviews it. The rest of the community is open to everyone.</div></details>
     <details class="faq-item"><summary>What games do you play?</summary><div class="faq-a">Lots of them: Fortnite, Valorant, Call of Duty, Minecraft, GTA V, Roblox, Apex Legends, Rocket League, League of Legends, Overwatch 2, Counter-Strike 2, EA FC and more. Pick yours in the Discord roles channel, then post in #looking-for-group to find a squad. We started in 2024 as a Cops &amp; Robbers crew on FiveM, but that server has closed.</div></details>
-    <details class="faq-item"><summary>I stream or make videos. Can I join?</summary><div class="faq-a">Yes. Join the Discord and press <strong>Streamer Sign-up</strong> in the support channel. Twitch, YouTube, Kick and TikTok creators are all welcome, and you get the Creator role so the community can find your streams.</div></details>
-    <details class="faq-item"><summary>How active do I need to be?</summary><div class="faq-a">Crew members should stay active in Discord and in their games. Inactivity of 14 days or more without notice may result in removal from the crew, so tell staff if you are going to be away. The wider community has no activity requirement.</div></details>
-    <details class="faq-item"><summary>What are the rules?</summary><div class="faq-a">The community rules are on the <a href="index.html#rules">homepage</a>. In short: respect everyone, stay loyal, stay active, play fair, and represent the crew well. Leadership has the final say.</div></details>
+    <details class="faq-item"><summary>I stream or make videos. Can I join?</summary><div class="faq-a">Yes. Join the Discord and press <strong>Streamer Sign-up</strong> in the Application channel. Staff check your channel and, once approved, you get the Streamer role and can post in the creator channels. Twitch, YouTube, Kick and TikTok creators are all welcome. Twitch streams are announced automatically, and other platforms use the <code>/go-live</code> command.</div></details>
+    <details class="faq-item"><summary>How active do I need to be?</summary><div class="faq-a">P-B VIP members should stay active in Discord and in their games. Being away for 14 days or more without telling staff may mean removal from the group, so let us know if you are going to be away. The wider community has no activity requirement.</div></details>
+    <details class="faq-item"><summary>What are the rules?</summary><div class="faq-a">The community rules are on the <a href="index.html#rules">homepage</a>. In short: respect everyone, keep it clean and safe, play fair, promote yourself only in the right channels, and listen to staff. Staff have the final say.</div></details>
+    <details class="faq-item"><summary>Does it cost anything?</summary><div class="faq-a">No. Everything is free. If you want to help with the costs of the bot, website and events, you can donate by PayPal from the Supporters section, but it is completely optional.</div></details>
     <details class="faq-item"><summary>What does being blacklisted mean?</summary><div class="faq-a">Blacklisted people are not eligible to apply and are listed on the <a href="blacklist.html">Blacklist</a> page.</div></details>
-    <details class="faq-item"><summary>I was blacklisted. Can I appeal?</summary><div class="faq-a">Yes. Use the <a href="appeal.html">appeal form</a> and be honest and detailed. Appeals are reviewed by leadership within 72 hours, and if accepted you are contacted on Discord.</div></details>
+    <details class="faq-item"><summary>I was blacklisted. Can I appeal?</summary><div class="faq-a">Yes. Use the <a href="appeal.html">appeal form</a> and be honest and detailed. Appeals are reviewed by staff within 72 hours, and if accepted you are contacted on Discord.</div></details>
     <details class="faq-item"><summary>Where do I find your latest news?</summary><div class="faq-a">On the <a href="news.html">News</a> page, and in the announcements channel on <a href="https://discord.gg/Pn7WB4ktjn" target="_blank" rel="noopener">Discord</a>.</div></details>
-    <details class="faq-item"><summary>Who runs the crew?</summary><div class="faq-a">The staff list is on the <a href="index.html#staff">homepage</a>, and the <a href="roster.html">Roster</a> shows every member by rank.</div></details>
-    <details class="faq-item"><summary>I used to be in the crew. Where did I go?</summary><div class="faq-a">Former members are kept on the <a href="former-members.html">Alumni</a> page.</div></details>
+    <details class="faq-item"><summary>Who runs the community?</summary><div class="faq-a">The team is listed on the <a href="index.html#staff">homepage</a>, and the <a href="roster.html">Roster</a> shows the team and every P-B VIP member.</div></details>
+    <details class="faq-item"><summary>I used to be in the group. Where did I go?</summary><div class="faq-a">Past P-B VIP members are kept on the <a href="former-members.html">Alumni</a> page.</div></details>
   </div>
 </div>
 <script>

@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Blacklist Appeal — Phantom Bloodline</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
 :root {
   --blood: #7a0000;
@@ -110,56 +112,57 @@ textarea { min-height:120px; }
 .success p { color:var(--pale); line-height:1.8; }
 .form-wrap { max-width:650px; margin:0 auto; }
 </style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="upgrade.css?v=5">
-<link rel="stylesheet" href="pb.css?v=6">
 </head>
 <body>
 <div id="scroll-progress"></div>
 <img class="watermark" src="logo.png" alt="" aria-hidden="true">
 <div id="cursor"></div><div id="cursor-ring"></div>
-<nav id="nav" aria-label="Main">
-  <a href="index.html#top" class="nav-brand">Phantom Bloodline</a>
+<nav id="nav">
+  <a href="index.html" class="nav-brand">PHANTOM BLOODLINE</a>
   <ul class="nav-links">
-    <li><a href="index.html#games">Games</a></li>
-    <li><a href="index.html#creators">Creators</a></li>
+    <li><a href="index.html#about">About</a></li>
+    <li><a href="index.html#leaderboard">Leaderboard</a></li>
+    <li><a href="index.html#timeline">History</a></li>
     <li><a href="index.html#news">News</a></li>
-    <li><a href="index.html#crew">Crew</a></li>
+    <li><a href="https://discord.gg/Pn7WB4ktjn">Discord</a></li>
     <li><a href="index.html#rules">Rules</a></li>
+    <li><a href="index.html#ranks">Team</a></li>
+    <li><a href="index.html#staff">Staff</a></li>
+    <li><a href="roster.html">Roster</a></li>
     <li class="nav-more-wrap">
-      <button type="button" class="nav-more-trigger" aria-haspopup="true">More</button>
+      <span class="nav-more-trigger">More</span>
       <div class="mega-menu">
-        <a href="index.html#ranks">Ranks</a>
-        <a href="index.html#staff">Staff</a>
-        <a href="roster.html">Roster</a>
-        <a href="former-members.html">Alumni</a>
-        <a href="news.html">Announcements</a>
-        <a href="faq.html">FAQ</a>
-        <a href="status.html">Bot status</a>
-        <a href="crew-stats.html">Crew stats</a>
-        <a href="blacklist.html">Blacklist</a>
-        <a href="appeal.html">Appeal</a>
+        <a href="blacklist.html">🚫 Blacklist</a>
+        <a href="former-members.html">🎖️ Alumni</a>
+        <a href="news.html">📰 Announcements</a>
+        <a href="status.html">⚙️ Bot Status</a>
+        <a href="appeal.html">📋 Appeal</a>
+        <a href="faq.html">❓ FAQ</a>
+        <a href="stats.html">📊 Stats</a>
       </div>
     </li>
-    <li><a href="apply.html" class="cta ghost">Join the crew</a></li>
-    <li><a href="https://discord.gg/Pn7WB4ktjn" target="_blank" rel="noopener" class="cta">Join the Discord</a></li>
+    <li><a href="apply.html" class="cta">Join P-B VIP</a></li>
+    <li><a href="https://discord.gg/Pn7WB4ktjn" target="_blank" class="cta">Join Us</a></li>
   </ul>
-  <button class="nav-hamburger" id="hamburger" onclick="toggleMobileMenu()" aria-label="Menu" aria-expanded="false">
+  <button class="nav-hamburger" id="hamburger" onclick="toggleMobileMenu()" aria-label="Menu">
     <span></span><span></span><span></span>
   </button>
 </nav>
 <div class="mobile-menu" id="mobile-menu">
-  <a href="index.html#games" onclick="closeMobileMenu()">Games</a>
-  <a href="index.html#creators" onclick="closeMobileMenu()">Creators</a>
-  <a href="index.html#news" onclick="closeMobileMenu()">News</a>
-  <a href="index.html#crew" onclick="closeMobileMenu()">Crew</a>
-  <a href="index.html#rules" onclick="closeMobileMenu()">Rules</a>
-  <a href="faq.html" class="sub">FAQ</a>
-  <a href="roster.html" class="sub">Roster</a>
-  <a href="news.html" class="sub">Announcements</a>
-  <a href="former-members.html" class="sub">Alumni</a>
-  <a href="blacklist.html" class="sub">Blacklist &amp; appeal</a>
-  <a href="apply.html" class="cta" style="background:transparent;border:2px solid var(--line)">Join the crew</a>
-  <a href="https://discord.gg/Pn7WB4ktjn" target="_blank" rel="noopener" class="cta" style="margin-top:.6rem">Join the Discord</a>
+  <a href="index.html" onclick="closeMobileMenu()">Home</a>
+  <a href="roster.html" onclick="closeMobileMenu()">Roster</a>
+  <a href="blacklist.html" onclick="closeMobileMenu()">Blacklist</a>
+  <a href="former-members.html" onclick="closeMobileMenu()">Alumni</a>
+  <a href="news.html" onclick="closeMobileMenu()">Announcements</a>
+  <a href="status.html" onclick="closeMobileMenu()">Status</a>
+  <a href="appeal.html" onclick="closeMobileMenu()">Appeal</a>
+  <a href="faq.html" onclick="closeMobileMenu()">FAQ</a>
+  <a href="stats.html" onclick="closeMobileMenu()">Stats</a>
+  <a href="apply.html" class="cta" onclick="closeMobileMenu()">Join P-B VIP</a>
+  <a href="https://discord.gg/Pn7WB4ktjn" target="_blank" class="cta" onclick="closeMobileMenu()">Join Us</a>
 </div>
 <div class="page-hero">
   <span class="eyebrow">Blacklist</span>
@@ -172,7 +175,7 @@ textarea { min-height:120px; }
     <div id="form-area">
       <div class="form-group reveal"><label>Discord Username *</label><input type="text" id="discord" maxlength="64" placeholder="your_username"></div>
       <div class="form-group reveal"><label>Discord User ID *</label><input type="text" id="discordId" inputmode="numeric" maxlength="20" autocomplete="off" placeholder="e.g. 423575025187291138"><div style="font-size:.82rem;opacity:.75;margin-top:.45rem;line-height:1.5">This is a number, not your name. In Discord open <strong>Settings &rarr; Advanced</strong> and turn on <strong>Developer Mode</strong>, then right-click your profile and choose <strong>Copy User ID</strong>. We use it to find your record, so please double-check it.</div></div>
-      <div class="form-group reveal"><label>In-Game Name *</label><input type="text" id="ign" maxlength="64" placeholder="Your FiveM character name"></div>
+      <div class="form-group reveal"><label>Gamertag / Main Name *</label><input type="text" id="ign" maxlength="64" placeholder="The name you use in games"></div>
       <div class="form-group reveal"><label>Why were you blacklisted? *</label><textarea id="reason" maxlength="1000" placeholder="Explain what happened..."></textarea></div>
       <div class="form-group reveal"><label>Why should your appeal be accepted? *</label><textarea id="why" maxlength="1000" placeholder="Why do you deserve a second chance?"></textarea></div>
       <div class="form-group reveal"><label>Additional Information</label><textarea id="extra" maxlength="1000" placeholder="Anything else leadership should know..." style="min-height:80px"></textarea></div>
@@ -220,8 +223,9 @@ const obs = new IntersectionObserver(entries => {
 }, {threshold:0.05});
 document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 </script>
+<script src="site-config.js"></script>
 <script>
-const WEBHOOK = 'https://discord.com/api/webhooks/1504211280633008159/vb8Um3veZE9ZuTRUq4elj_lzu1_At2-IPL2GEi0xgt3kWBC-L_rZ0gcSEY2wyNQa5h8g';
+const PAGE_LOADED = Date.now();
 async function submitAppeal() {
   const btn = document.getElementById('submit-btn');
   const err = document.getElementById('error-msg');
@@ -237,21 +241,15 @@ async function submitAppeal() {
   if (document.getElementById('hp-field').value) return;
   btn.disabled = true; btn.textContent = 'Submitting...';
   try {
-    const body = { username: 'PB Appeal Bot', embeds: [{ color: 0xFF4500, title: 'Blacklist Appeal', fields: [
-      { name: 'Discord', value: discord, inline: true },
-      { name: 'Discord ID', value: discordId, inline: true },
-      { name: 'IGN', value: ign, inline: true },
-      { name: 'Why blacklisted?', value: reason },
-      { name: 'Why accept?', value: why },
-      { name: 'Additional info', value: extra || '—' }
-    ], timestamp: new Date().toISOString(), footer: { text: 'Phantom Bloodline | Blacklist Appeal' } }] };
-    const res = await fetch(WEBHOOK, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-    if (!res.ok) throw new Error();
+    if (!window.PB_FORMS_URL) throw new Error('forms not set up');
+    const res = await fetch(window.PB_FORMS_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ type: 'appeal', discord, discordId, ign, reason, why, extra, hp: document.getElementById('hp-field').value, elapsed: Date.now() - PAGE_LOADED }) });
+    if (!res.ok) { const j = await res.json().catch(() => ({})); throw new Error(j.error || 'send failed'); }
     document.getElementById('form-area').style.display = 'none';
     document.getElementById('success').style.display = 'block';
   } catch {
     btn.disabled = false; btn.textContent = 'Submit Appeal';
-    err.textContent = 'Failed to submit. Please try again or contact us on Discord.';
+    err.textContent = window.PB_FORMS_URL ? 'Failed to submit. Please try again or contact us on Discord.' : 'Appeals on the website are being set up. Please contact us on Discord for now.';
     err.classList.add('show');
   }
 }
