@@ -3,9 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Stats — Phantom Bloodline</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<title>Community stats — Phantom Bloodline</title>
 <style>
 :root {
   --blood: #7a0000;
@@ -111,57 +109,56 @@ body::after { content:''; position:fixed; inset:0; background-image:url("data:im
 .updated { color: var(--pale); font-size: 0.9rem; }
 @media (max-width: 600px) { .bar-row { grid-template-columns: 120px 1fr 32px; gap: 0.6rem; } }
 </style>style>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="upgrade.css?v=5">
+<link rel="stylesheet" href="pb.css?v=6">
 </head>
 <body>
 <div id="scroll-progress"></div>
 <img class="watermark" src="logo.png" alt="" aria-hidden="true">
 <div id="cursor"></div><div id="cursor-ring"></div>
-<nav id="nav">
-  <a href="index.html" class="nav-brand">PHANTOM BLOODLINE</a>
+<nav id="nav" aria-label="Main">
+  <a href="index.html#top" class="nav-brand">Phantom Bloodline</a>
   <ul class="nav-links">
-    <li><a href="index.html#about">About</a></li>
-    <li><a href="index.html#leaderboard">Leaderboard</a></li>
-    <li><a href="index.html#timeline">History</a></li>
+    <li><a href="index.html#games">Games</a></li>
+    <li><a href="index.html#creators">Creators</a></li>
     <li><a href="index.html#news">News</a></li>
-    <li><a href="https://discord.gg/Pn7WB4ktjn">Discord</a></li>
+    <li><a href="index.html#vip">P‑B VIP</a></li>
     <li><a href="index.html#rules">Rules</a></li>
-    <li><a href="index.html#ranks">Team</a></li>
-    <li><a href="index.html#staff">Staff</a></li>
-    <li><a href="roster.html">Roster</a></li>
     <li class="nav-more-wrap">
-      <span class="nav-more-trigger">More</span>
+      <button type="button" class="nav-more-trigger" aria-haspopup="true">More</button>
       <div class="mega-menu">
-        <a href="blacklist.html">🚫 Blacklist</a>
-        <a href="former-members.html">🎖️ Alumni</a>
-        <a href="news.html">📰 Announcements</a>
-        <a href="status.html">⚙️ Bot Status</a>
-        <a href="appeal.html">📋 Appeal</a>
-        <a href="faq.html">❓ FAQ</a>
-        <a href="stats.html">📊 Stats</a>
+        <a href="index.html#ranks">Team</a>
+        <a href="index.html#staff">Staff</a>
+        <a href="roster.html">Roster</a>
+        <a href="former-members.html">Alumni</a>
+        <a href="news.html">Announcements</a>
+        <a href="faq.html">FAQ</a>
+        <a href="status.html">Bot status</a>
+        <a href="stats.html">Stats</a>
+        <a href="blacklist.html">Blacklist</a>
+        <a href="appeal.html">Appeal</a>
       </div>
     </li>
-    <li><a href="apply.html" class="cta">Join P-B VIP</a></li>
-    <li><a href="https://discord.gg/Pn7WB4ktjn" target="_blank" class="cta">Join Us</a></li>
+    <li><a href="apply.html" class="cta ghost">Join P-B VIP</a></li>
+    <li><a href="https://discord.gg/Pn7WB4ktjn" target="_blank" rel="noopener" class="cta">Join the Discord</a></li>
   </ul>
-  <button class="nav-hamburger" id="hamburger" onclick="toggleMobileMenu()" aria-label="Menu">
+  <button class="nav-hamburger" id="hamburger" onclick="toggleMobileMenu()" aria-label="Menu" aria-expanded="false">
     <span></span><span></span><span></span>
   </button>
 </nav>
 <div class="mobile-menu" id="mobile-menu">
-  <a href="index.html" onclick="closeMobileMenu()">Home</a>
-  <a href="roster.html" onclick="closeMobileMenu()">Roster</a>
-  <a href="blacklist.html" onclick="closeMobileMenu()">Blacklist</a>
-  <a href="former-members.html" onclick="closeMobileMenu()">Alumni</a>
-  <a href="news.html" onclick="closeMobileMenu()">Announcements</a>
-  <a href="status.html" onclick="closeMobileMenu()">Status</a>
-  <a href="appeal.html" onclick="closeMobileMenu()">Appeal</a>
-  <a href="faq.html" onclick="closeMobileMenu()">FAQ</a>
-  <a href="stats.html" onclick="closeMobileMenu()">Stats</a>
-  <a href="apply.html" class="cta" onclick="closeMobileMenu()">Join P-B VIP</a>
-  <a href="https://discord.gg/Pn7WB4ktjn" target="_blank" class="cta" onclick="closeMobileMenu()">Join Us</a>
+  <a href="index.html#games" onclick="closeMobileMenu()">Games</a>
+  <a href="index.html#creators" onclick="closeMobileMenu()">Creators</a>
+  <a href="index.html#news" onclick="closeMobileMenu()">News</a>
+  <a href="index.html#vip" onclick="closeMobileMenu()">P‑B VIP</a>
+  <a href="index.html#rules" onclick="closeMobileMenu()">Rules</a>
+  <a href="faq.html" class="sub">FAQ</a>
+  <a href="roster.html" class="sub">Roster</a>
+  <a href="news.html" class="sub">Announcements</a>
+  <a href="former-members.html" class="sub">Alumni</a>
+  <a href="blacklist.html" class="sub">Blacklist &amp; appeal</a>
+  <a href="apply.html" class="cta" style="background:transparent;border:2px solid var(--line)">Join P-B VIP</a>
+  <a href="https://discord.gg/Pn7WB4ktjn" target="_blank" rel="noopener" class="cta" style="margin-top:.6rem">Join the Discord</a>
 </div>
 
 <div class="page-hero">
@@ -174,8 +171,8 @@ body::after { content:''; position:fixed; inset:0; background-image:url("data:im
   <div id="loading" class="loading-wrap"><div class="spinner"></div><p class="loading-text">Loading stats...</p></div>
   <div id="content" style="display:none">
     <div class="big-grid" id="big"></div>
-    <div class="bars"><h2 class="panel-title">The team and P-B VIP</h2><div id="ranks"></div></div>
-    <div class="fund" id="fund" style="display:none"><h2 class="panel-title">Supporters</h2><div id="fund-body"></div></div>
+    <div class="bars"><h2 class="panel-title">Members by group</h2><div id="ranks"></div></div>
+    <div class="fund" id="fund" style="display:none"><h2 class="panel-title">Community supporters</h2><div id="fund-body"></div></div>
     <p class="updated" id="updated"></p>
   </div>
 </div>
@@ -230,7 +227,7 @@ const gbp = n => '£' + Number(n).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',
   add(stats && stats.staffCount, 'Team members');
   add(stats && stats.onlineCount, 'Online in Discord now');
   add(stats && stats.totalServerCount, 'Discord server members');
-  add(status && status.formerMemberCount, 'Alumni');
+  add(status && status.formerMemberCount, 'P-B alumni');
   add(status && status.blacklistCount, 'Blacklisted');
   document.getElementById('big').innerHTML = cells.join('');
   const ranks = (roster && roster.ranks) || [];
@@ -238,7 +235,7 @@ const gbp = n => '£' + Number(n).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',
   document.getElementById('ranks').innerHTML = ranks.map(r => `<div class="bar-row"><span class="bar-name">${esc(r.emoji)} ${esc(r.name)}</span><div class="bar-track"><div class="bar-fill" data-w="${Math.round(r.count / max * 100)}"></div></div><span class="bar-count">${r.count}</span></div>`).join('') || '<p class="updated">No rank data yet.</p>';
   if (don && don.realTotal) {
     document.getElementById('fund').style.display = '';
-    document.getElementById('fund-body').innerHTML = `<div class="fund-line"><span>Raised by supporters</span><strong>${gbp(don.realTotal)}</strong></div><p class="updated" style="margin-top:.6rem">Donations are optional and pay for the bot, website and events. Thank you!</p>`;
+    document.getElementById('fund-body').innerHTML = `<div class="fund-line"><span>Donated by supporters</span><strong>${gbp(don.realTotal)}</strong></div><p class="updated" style="margin-top:.6rem">Donations are optional and help pay for the bot, website and events. Thank you!</p>`;
   }
   setTimeout(() => document.querySelectorAll('.bar-fill').forEach(b => b.style.width = b.dataset.w + '%'), 150);
   const t = new Date((roster && roster.updatedAt) || (stats && stats.updatedAt));

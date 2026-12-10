@@ -6,8 +6,6 @@
 <title>Apply — Phantom Bloodline</title>
 <meta name="description" content="Apply to join P-B VIP — the members-only group inside the Phantom Bloodline gaming and streaming community.">
 <link rel="icon" type="image/png" href="logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
 :root {
   --blood:#7a0000; --blood-mid:#a01010; --blood-bright:#c0392b;
@@ -132,6 +130,7 @@ textarea{resize:vertical;min-height:110px;line-height:1.6;}
 }
 </style>
 <link rel="stylesheet" href="upgrade.css?v=5">
+<link rel="stylesheet" href="pb.css?v=6">
 </head>
 <body>
 
@@ -145,12 +144,50 @@ textarea{resize:vertical;min-height:110px;line-height:1.6;}
 </div>
 <div id="page-transition"></div>
 
-<nav>
-  <a href="index.html" class="nav-back">Back to Site</a>
-  <a href="index.html" class="nav-brand">P·B</a>
+<nav id="nav" aria-label="Main">
+  <a href="index.html#top" class="nav-brand">Phantom Bloodline</a>
+  <ul class="nav-links">
+    <li><a href="index.html#games">Games</a></li>
+    <li><a href="index.html#creators">Creators</a></li>
+    <li><a href="index.html#news">News</a></li>
+    <li><a href="index.html#vip">P‑B VIP</a></li>
+    <li><a href="index.html#rules">Rules</a></li>
+    <li class="nav-more-wrap">
+      <button type="button" class="nav-more-trigger" aria-haspopup="true">More</button>
+      <div class="mega-menu">
+        <a href="index.html#ranks">Team</a>
+        <a href="index.html#staff">Staff</a>
+        <a href="roster.html">Roster</a>
+        <a href="former-members.html">Alumni</a>
+        <a href="news.html">Announcements</a>
+        <a href="faq.html">FAQ</a>
+        <a href="status.html">Bot status</a>
+        <a href="stats.html">Stats</a>
+        <a href="blacklist.html">Blacklist</a>
+        <a href="appeal.html">Appeal</a>
+      </div>
+    </li>
+    <li><a href="apply.html" class="cta ghost">Join P-B VIP</a></li>
+    <li><a href="https://discord.gg/Pn7WB4ktjn" target="_blank" rel="noopener" class="cta">Join the Discord</a></li>
+  </ul>
+  <button class="nav-hamburger" id="hamburger" onclick="toggleMobileMenu()" aria-label="Menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
-
-<div class="apply-hero">
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html#games" onclick="closeMobileMenu()">Games</a>
+  <a href="index.html#creators" onclick="closeMobileMenu()">Creators</a>
+  <a href="index.html#news" onclick="closeMobileMenu()">News</a>
+  <a href="index.html#vip" onclick="closeMobileMenu()">P‑B VIP</a>
+  <a href="index.html#rules" onclick="closeMobileMenu()">Rules</a>
+  <a href="faq.html" class="sub">FAQ</a>
+  <a href="roster.html" class="sub">Roster</a>
+  <a href="news.html" class="sub">Announcements</a>
+  <a href="former-members.html" class="sub">Alumni</a>
+  <a href="blacklist.html" class="sub">Blacklist &amp; appeal</a>
+  <a href="apply.html" class="cta" style="background:transparent;border:2px solid var(--line)">Join P-B VIP</a>
+  <a href="https://discord.gg/Pn7WB4ktjn" target="_blank" rel="noopener" class="cta" style="margin-top:.6rem">Join the Discord</a>
+</div><div class="apply-hero">
   <div class="apply-hero-bg"></div>
   <div class="apply-hero-grid"></div>
   <span class="apply-eyebrow">P-B VIP</span>
@@ -390,6 +427,9 @@ async function submitForm(){
     submittedAt:new Date().toISOString()
   };
 
+  // Store application locally and show success
+  // To receive applications: add a Discord webhook URL below
+  // Replace WEBHOOK_URL with your actual webhook, or leave blank to skip
   // Blacklist check — fetch blacklist.json and check Discord username + IGN
   try {
     const blRes = await fetch('data/blacklist.json?t=' + Date.now());
@@ -467,5 +507,6 @@ function showSuccess(){
   });
 });
 </script>
+<script>function toggleMobileMenu(){var m=document.getElementById("mobile-menu"),b=document.getElementById("hamburger");var o=m.classList.toggle("open");b.classList.toggle("open",o);b.setAttribute("aria-expanded",o)}function closeMobileMenu(){document.getElementById("mobile-menu").classList.remove("open");document.getElementById("hamburger").classList.remove("open")}</script>
 </body>
 </html>
