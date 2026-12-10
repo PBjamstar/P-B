@@ -295,7 +295,7 @@
 <script>
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $ = id => document.getElementById(id);
-const getJSON = u => fetch(u).then(r => r.ok ? r.json() : Promise.reject());
+const getJSON = u => fetch(u.startsWith('data/') ? u + (u.includes('?') ? '&' : '?') + 't=' + Math.floor(Date.now() / 60000) : u).then(r => r.ok ? r.json() : Promise.reject());
 
 // menu + cookie notice + back to top
 function toggleMobileMenu() { const o = $('mobile-menu').classList.toggle('open'); $('hamburger').classList.toggle('open', o); $('hamburger').setAttribute('aria-expanded', o); }
