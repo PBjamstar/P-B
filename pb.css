@@ -1,0 +1,140 @@
+/* Phantom Bloodline — shared design layer (v6).
+   Loaded last on every page. Sets the palette and type, restyles the navigation, and gives the inner pages the same look as the home page. */
+
+@font-face { font-family: 'Big Shoulders Display'; font-weight: 800; font-style: normal; font-display: swap; src: url('fonts/big-shoulders-display-latin-800-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Big Shoulders Display'; font-weight: 900; font-style: normal; font-display: swap; src: url('fonts/big-shoulders-display-latin-900-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Newsreader'; font-weight: 400; font-style: normal; font-display: swap; src: url('fonts/newsreader-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Newsreader'; font-weight: 400; font-style: italic; font-display: swap; src: url('fonts/newsreader-latin-400-italic.woff2') format('woff2'); }
+@font-face { font-family: 'Newsreader'; font-weight: 600; font-style: normal; font-display: swap; src: url('fonts/newsreader-latin-600-normal.woff2') format('woff2'); }
+
+:root {
+  --soot: #0d0a0a;
+  --coal: #171212;
+  --wine: #1c080b;
+  --blood: #b3141f;
+  --blood-hot: #d21f2b;
+  --ember: #f0553a;
+  --bone: #ece3d1;
+  --paper: #e9dfcb;
+  --ash: #a0968c;
+  --line: rgba(236, 227, 209, 0.16);
+  --display: 'Big Shoulders Display', 'Arial Narrow', Impact, sans-serif;
+  --body: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --pad: clamp(1.25rem, 5vw, 4rem);
+
+  /* the older pages read these names, so point them at the new palette */
+  --smoke: #0d0a0a; --ash-old: #171212;
+  --blood-mid: #c9202b; --blood-bright: #f0553a;
+  --gold: #f0553a; --gold-light: #ff8a6e; --gold-dim: #8a2d22;
+  --parchment: #d9cfbc; --pale: #a0968c; --white: #f7f1e4;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body { background: var(--soot); color: var(--bone); font-size: 18px; line-height: 1.7; }
+body::after, body::before { display: none !important; }
+
+/* Quiet the old effects */
+#cursor, #cursor-ring, #cur, #cur-ring, .cursor, .cursor-ring, .watermark, #scroll-progress, #loader, .embers { display: none !important; }
+body, body * { cursor: auto !important; }
+a, button, summary, select, label, [role="button"], .nav-more-trigger { cursor: pointer !important; }
+
+/* Type: the old pages ask for Cinzel, Crimson Pro and Share Tech Mono. Those names now load the new fonts, so every page follows the new type without editing each rule. */
+@font-face { font-family: 'Cinzel'; font-weight: 100 900; font-display: swap; src: url('fonts/big-shoulders-display-latin-800-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Cinzel Decorative'; font-weight: 100 900; font-display: swap; src: url('fonts/big-shoulders-display-latin-900-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Crimson Pro'; font-weight: 100 500; font-style: normal; font-display: swap; src: url('fonts/newsreader-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Crimson Pro'; font-weight: 600 900; font-style: normal; font-display: swap; src: url('fonts/newsreader-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Crimson Pro'; font-weight: 100 900; font-style: italic; font-display: swap; src: url('fonts/newsreader-latin-400-italic.woff2') format('woff2'); }
+@font-face { font-family: 'Share Tech Mono'; font-weight: 100 900; font-display: swap; src: url('fonts/newsreader-latin-400-normal.woff2') format('woff2'); }
+body { font-family: var(--body); }
+.nav-brand, .nav-links a, .nav-more-trigger, .mega-menu a, .mobile-menu a, .cta, .btn, .btn-primary, .btn-secondary, .cookie-btn, .submit-btn, .page-title, .apply-title, .form-section-title, .req-label, .mobile-apply, h1, h2, h3 { font-family: var(--display); }
+.nav-links .cta { white-space: nowrap; }
+:focus-visible { outline: 3px solid var(--ember); outline-offset: 3px; }
+::selection { background: var(--blood); color: #fff; }
+
+/* ───────── Navigation (home and inner pages) ───────── */
+#nav {
+  position: fixed; inset: 0 0 auto 0; z-index: 1000; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
+  padding: 0.85rem max(var(--pad), calc((100vw - 1280px) / 2 + var(--pad))); background: rgba(13, 10, 10, 0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line);
+}
+#nav.solid { padding: 0.85rem max(var(--pad), calc((100vw - 1280px) / 2 + var(--pad))); background: rgba(13, 10, 10, 0.96); border-bottom: 1px solid var(--line); }
+.nav-brand { font-weight: 900; font-size: 1.55rem; line-height: 1; letter-spacing: 0.04em; text-transform: uppercase; color: var(--bone); text-decoration: none; white-space: nowrap; }
+.nav-brand::after { content: ''; display: inline-block; width: 0.5rem; height: 0.5rem; margin-left: 0.4rem; background: var(--blood-hot); border-radius: 50%; vertical-align: 0.1rem; }
+.nav-links { display: flex; align-items: center; gap: 1.6rem; list-style: none; margin: 0 0 0 auto; padding: 0; }
+.nav-links a, .nav-more-trigger { font-weight: 800; font-size: 1.05rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ash); text-decoration: none; transition: color 0.15s; }
+.nav-links a:hover, .nav-more-trigger:hover, .nav-links a.active { color: var(--bone); }
+.nav-links .cta {
+  padding: 0.55rem 1.2rem; background: var(--blood); border: 2px solid var(--blood); color: #fff; letter-spacing: 0.08em; transition: background 0.15s, border-color 0.15s;
+}
+.nav-links .cta:hover { background: var(--blood-hot); border-color: var(--blood-hot); color: #fff; }
+.nav-links .cta.ghost { background: transparent; border-color: var(--line); color: var(--bone); }
+.nav-links .cta.ghost:hover { border-color: var(--bone); background: transparent; }
+.nav-more-wrap { position: relative; }
+.nav-more-trigger { display: inline-flex; align-items: center; gap: 0.3rem; background: none; border: 0; padding: 0; }
+.nav-more-trigger::after { content: '▾'; font-size: 0.7rem; }
+.mega-menu {
+  position: absolute; top: calc(100% + 1rem); right: -1rem; left: auto; transform: translateY(-6px); min-width: 12rem; padding: 0.5rem 0;
+  background: var(--coal); border: 1px solid var(--line); opacity: 0; pointer-events: none; transition: opacity 0.15s, transform 0.15s;
+}
+.nav-more-wrap::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 1.2rem; }
+.nav-more-wrap:hover .mega-menu, .nav-more-wrap:focus-within .mega-menu { opacity: 1; pointer-events: auto; transform: none; }
+.mega-menu a { display: block; padding: 0.55rem 1.2rem; font-size: 1.05rem; color: var(--ash); background: none; }
+.mega-menu a:hover { color: var(--bone); background: rgba(179, 20, 31, 0.18); }
+.nav-hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: 0; padding: 0.6rem; }
+.nav-hamburger span { display: block; width: 26px; height: 2px; background: var(--bone); transition: transform 0.25s, opacity 0.25s; }
+.nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-hamburger.open span:nth-child(2) { opacity: 0; }
+.nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+@media (max-width: 1080px) { .nav-links { display: none; } .nav-hamburger { display: flex; margin-left: auto; } }
+
+.mobile-menu {
+  position: fixed; inset: 0; z-index: 999; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 0.2rem;
+  padding: 5rem var(--pad) 2rem; background: var(--soot); transform: translateX(100%); transition: transform 0.3s ease; overflow-y: auto;
+}
+.mobile-menu.open { transform: none; }
+.mobile-menu a { font-weight: 900; font-size: clamp(2rem, 9vw, 3.2rem); line-height: 1.15; letter-spacing: 0.02em; text-transform: uppercase; color: var(--bone); text-decoration: none; padding: 0.1rem 0; }
+.mobile-menu a:hover { color: var(--ember); }
+.mobile-menu .cta { margin-top: 1rem; padding: 0.5rem 1.4rem; background: var(--blood); color: #fff; font-size: 1.6rem; }
+.mobile-menu .sub { font-size: 1.25rem; color: var(--ash); }
+
+/* Buttons shared by every page */
+.btn, .btn-primary, .btn-secondary {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: 0.55rem 1.6rem; border: 2px solid var(--blood);
+  font-family: var(--display); font-weight: 800; font-size: 1.15rem; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.btn-primary, .btn-solid { background: var(--blood); color: #fff; }
+.btn-primary:hover, .btn-solid:hover { background: var(--blood-hot); border-color: var(--blood-hot); color: #fff; }
+.btn-secondary, .btn-line { background: transparent; color: var(--bone); border-color: var(--line); }
+.btn-secondary:hover, .btn-line:hover { border-color: var(--bone); color: var(--bone); }
+
+/* ───────── Inner pages ───────── */
+.page-hero, .apply-hero { max-width: 1200px; margin: 0 auto; padding: 9rem var(--pad) 2.5rem; text-align: left; background: none; position: relative; }
+.page-hero::after, .apply-hero::after, .apply-hero-grid { display: none; }
+.page-title, .apply-title {
+  font-weight: 900; font-size: clamp(3.2rem, 10vw, 7.5rem); line-height: 0.88; letter-spacing: 0.01em; text-transform: uppercase; color: var(--bone); text-shadow: none; margin: 0 0 1rem;
+}
+.page-subtitle, .apply-sub { max-width: 40rem; margin: 0; color: var(--ash); font-style: normal; font-size: 1.2rem; line-height: 1.6; }
+.eyebrow, .apply-eyebrow { display: none; }
+.wrap { max-width: 1200px; padding-left: var(--pad); padding-right: var(--pad); }
+.form-wrap { max-width: 1000px; margin: 0 auto; padding-left: var(--pad); padding-right: var(--pad); }
+.requirements { max-width: 1200px; margin: 0 auto; padding: 0 var(--pad); background: none; border: 0; }
+
+.faq-item { border-radius: 0; border: 0; border-top: 1px solid var(--line); background: none; }
+.faq-item:last-child { border-bottom: 1px solid var(--line); }
+.faq-item summary { font-size: 1.3rem; font-weight: 600; color: var(--bone); padding: 1.2rem 0; }
+.faq-a { color: var(--ash); font-size: 1.1rem; line-height: 1.7; padding-bottom: 1.3rem; }
+.faq-a a, .wrap a { color: var(--ember); }
+
+input, select, textarea { background: var(--coal) !important; border: 1px solid var(--line) !important; border-radius: 0 !important; color: var(--bone) !important; font-size: 1.05rem !important; }
+input:focus, select:focus, textarea:focus { border-color: var(--ember) !important; outline: none; }
+.form-card { background: var(--coal); border: 1px solid var(--line); border-radius: 0; }
+.form-section-title { font-weight: 900; font-size: 1.6rem; letter-spacing: 0.03em; text-transform: uppercase; color: var(--bone); }
+.submit-btn { background: var(--blood); border: 2px solid var(--blood); border-radius: 0; color: #fff; font-weight: 800; font-size: 1.2rem; letter-spacing: 0.06em; }
+.submit-btn:hover { background: var(--blood-hot); border-color: var(--blood-hot); }
+.req-item { background: var(--coal); border: 1px solid var(--line); border-radius: 0; text-align: left; }
+.req-label { font-family: var(--display); font-weight: 800; font-size: 1.3rem; letter-spacing: 0.03em; text-transform: uppercase; color: var(--bone); }
+.req-desc { color: var(--ash); }
+
+table th { font-family: var(--display); font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ash); }
+.mobile-apply { background: var(--blood); border-radius: 0; font-family: var(--display); font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; } }
