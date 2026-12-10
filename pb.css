@@ -1,11 +1,11 @@
 /* Phantom Bloodline — shared design layer (v6).
    Loaded last on every page. Sets the palette and type, restyles the navigation, and gives the inner pages the same look as the home page. */
 
-@font-face { font-family: 'Big Shoulders Display'; font-weight: 800; font-style: normal; font-display: swap; src: url('fonts/big-shoulders-display-latin-800-normal.woff2') format('woff2'); }
-@font-face { font-family: 'Big Shoulders Display'; font-weight: 900; font-style: normal; font-display: swap; src: url('fonts/big-shoulders-display-latin-900-normal.woff2') format('woff2'); }
-@font-face { font-family: 'Newsreader'; font-weight: 400; font-style: normal; font-display: swap; src: url('fonts/newsreader-latin-400-normal.woff2') format('woff2'); }
-@font-face { font-family: 'Newsreader'; font-weight: 400; font-style: italic; font-display: swap; src: url('fonts/newsreader-latin-400-italic.woff2') format('woff2'); }
-@font-face { font-family: 'Newsreader'; font-weight: 600; font-style: normal; font-display: swap; src: url('fonts/newsreader-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Big Shoulders Display'; font-weight: 800; font-style: normal; font-display: swap; src: url('big-shoulders-display-latin-800-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Big Shoulders Display'; font-weight: 900; font-style: normal; font-display: swap; src: url('big-shoulders-display-latin-900-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Newsreader'; font-weight: 400; font-style: normal; font-display: swap; src: url('newsreader-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Newsreader'; font-weight: 400; font-style: italic; font-display: swap; src: url('newsreader-latin-400-italic.woff2') format('woff2'); }
+@font-face { font-family: 'Newsreader'; font-weight: 600; font-style: normal; font-display: swap; src: url('newsreader-latin-600-normal.woff2') format('woff2'); }
 
 :root {
   --soot: #0d0a0a;
@@ -39,12 +39,12 @@ body, body * { cursor: auto !important; }
 a, button, summary, select, label, [role="button"], .nav-more-trigger { cursor: pointer !important; }
 
 /* Type: the old pages ask for Cinzel, Crimson Pro and Share Tech Mono. Those names now load the new fonts, so every page follows the new type without editing each rule. */
-@font-face { font-family: 'Cinzel'; font-weight: 100 900; font-display: swap; src: url('fonts/big-shoulders-display-latin-800-normal.woff2') format('woff2'); }
-@font-face { font-family: 'Cinzel Decorative'; font-weight: 100 900; font-display: swap; src: url('fonts/big-shoulders-display-latin-900-normal.woff2') format('woff2'); }
-@font-face { font-family: 'Crimson Pro'; font-weight: 100 500; font-style: normal; font-display: swap; src: url('fonts/newsreader-latin-400-normal.woff2') format('woff2'); }
-@font-face { font-family: 'Crimson Pro'; font-weight: 600 900; font-style: normal; font-display: swap; src: url('fonts/newsreader-latin-600-normal.woff2') format('woff2'); }
-@font-face { font-family: 'Crimson Pro'; font-weight: 100 900; font-style: italic; font-display: swap; src: url('fonts/newsreader-latin-400-italic.woff2') format('woff2'); }
-@font-face { font-family: 'Share Tech Mono'; font-weight: 100 900; font-display: swap; src: url('fonts/newsreader-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Cinzel'; font-weight: 100 900; font-display: swap; src: url('big-shoulders-display-latin-800-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Cinzel Decorative'; font-weight: 100 900; font-display: swap; src: url('big-shoulders-display-latin-900-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Crimson Pro'; font-weight: 100 500; font-style: normal; font-display: swap; src: url('newsreader-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Crimson Pro'; font-weight: 600 900; font-style: normal; font-display: swap; src: url('newsreader-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Crimson Pro'; font-weight: 100 900; font-style: italic; font-display: swap; src: url('newsreader-latin-400-italic.woff2') format('woff2'); }
+@font-face { font-family: 'Share Tech Mono'; font-weight: 100 900; font-display: swap; src: url('newsreader-latin-400-normal.woff2') format('woff2'); }
 body { font-family: var(--body); }
 .nav-brand, .nav-links a, .nav-more-trigger, .mega-menu a, .mobile-menu a, .cta, .btn, .btn-primary, .btn-secondary, .cookie-btn, .submit-btn, .page-title, .apply-title, .form-section-title, .req-label, .mobile-apply, h1, h2, h3 { font-family: var(--display); }
 .nav-links .cta { white-space: nowrap; }
