@@ -16,6 +16,14 @@
 <link rel="preload" as="font" type="font/woff2" href="newsreader-latin-400-normal.woff2" crossorigin>
 <link rel="stylesheet" href="pb.css?v=6">
 <link rel="stylesheet" href="home.css?v=6">
+<style>
+.streamer-strip{margin-top:3rem;padding-top:1.6rem;border-top:2px solid #1c1412}
+.streamer-strip h3{font-family:var(--display);font-weight:900;font-size:clamp(1.6rem,3.4vw,2.4rem);text-transform:uppercase;margin:0 0 1rem;line-height:1}
+.streamer-list{display:flex;flex-wrap:wrap;gap:.6rem}
+.streamer-chip{display:inline-flex;align-items:center;gap:.55rem;padding:.3rem .9rem .3rem .3rem;border:2px solid #1c1412;border-radius:999px;font-size:1.05rem}
+.streamer-chip img{width:30px;height:30px;border-radius:50%;object-fit:cover;background:#cfc3ac}
+.streamer-chip span{line-height:1}
+</style>
 </head>
 <body id="top">
 
@@ -140,6 +148,10 @@
       <li><b>Kick</b><span>Stream links</span></li>
       <li><b>TikTok</b><span>Live and video links</span></li>
     </ul>
+  </div>
+  <div class="wrapper streamer-strip" id="streamer-strip" hidden>
+    <h3>Our streamers</h3>
+    <div class="streamer-list" id="streamer-list"></div>
   </div>
 </section>
 
@@ -343,6 +355,13 @@ const RD = {
 const RANKS = ['Founder','Manager','Supporting Staff','Head Promoter','Moderator','Promoter','Events','Streamer Support','Trial Moderator','Trial Staff','P-B VIP'];
 const drawRanks = list => { $('ranks-table').innerHTML = list.map(r => `<div class="rank"><h3>${esc(r.name)}</h3><p>${esc(RD[r.name] || '')}</p><span class="n">${r.count != null ? esc(r.count) + (r.count === 1 ? ' member' : ' members') : ''}</span></div>`).join(''); };
 getJSON('data/roster.json').then(d => drawRanks((d.ranks || []).length ? d.ranks : RANKS.map(name => ({ name })))).catch(() => drawRanks(RANKS.map(name => ({ name }))));
+
+// streamers (members with the Streamer role)
+getJSON('data/streamers.json').then(list => {
+  if (!Array.isArray(list) || !list.length) return;
+  $('streamer-list').innerHTML = list.slice(0, 30).map(m => `<span class="streamer-chip">${m.avatar ? `<img src="${esc(m.avatar)}" alt="" width="30" height="30" loading="lazy" onerror="this.style.display='none'">` : ''}<span>${esc(m.name)}</span></span>`).join('');
+  $('streamer-strip').hidden = false;
+}).catch(() => {});
 
 // supporters
 const gbp = n => '£' + Number(n).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
