@@ -113,7 +113,7 @@ body::after { content:''; position:fixed; inset:0; background-image:url("data:im
 </style>style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="upgrade.css?v=4">
+<link rel="stylesheet" href="upgrade.css?v=5">
 </head>
 <body>
 <div id="scroll-progress"></div>
@@ -240,7 +240,7 @@ const gbp = n => '£' + Number(n).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',
     const pct = don.goal > 0 ? Math.min(100, Math.round(don.totalRaised / don.goal * 100)) : null;
     document.getElementById('fund').style.display = '';
     document.getElementById('fund-body').innerHTML =
-      `<div class="fund-line"><span>${esc(don.goalLabel || 'In-game cash raised')}</span><strong>${usd(don.totalRaised || 0)}${don.goal > 0 ? ' of ' + usd(don.goal) : ''}</strong></div>` +
+      `<div class="fund-line"><span>${esc(don.goalLabel || 'Raised')}</span><strong>${usd(don.totalRaised || 0)}${don.goal > 0 ? ' of ' + usd(don.goal) : ''}</strong></div>` +
       (pct != null ? `<div class="bar-track"><div class="bar-fill" data-w="${pct}"></div></div><p class="updated" style="margin-top:.6rem">${pct}% of the goal</p>` : '') +
       (don.realTotal ? `<div class="fund-line" style="margin-top:1.2rem"><span>Real-money donations</span><strong>${gbp(don.realTotal)}</strong></div>` : '');
   }
@@ -249,6 +249,6 @@ const gbp = n => '£' + Number(n).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',
   if (!isNaN(t)) document.getElementById('updated').textContent = 'Last updated ' + t.toLocaleString('en-GB', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) + '. Refreshes about every hour.';
 })();
 </script>
-<a class="mobile-apply" href="apply.html">Apply to join</a>
+<a class="mobile-apply" href="https://discord.gg/Pn7WB4ktjn" target="_blank" rel="noopener">Join the Discord</a>
 </body>
 </html>

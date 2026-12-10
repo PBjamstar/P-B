@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Phantom Bloodline | Est. Birmingham, 1919</title>
-<meta name="description" content="Phantom Bloodline — an elite Cops & Robbers crew on FiveM EU1. Born of blood, veins and shadows.">
-<meta property="og:title" content="Phantom Bloodline | Est. Birmingham, 1919">
-<meta property="og:description" content="Elite FiveM CNR crew. Born of blood, veins and shadows. The empire endures.">
+<title>Phantom Bloodline | Games, Creators &amp; Community</title>
+<meta name="description" content="Phantom Bloodline — a gaming community for players of many games and for streamers. Find a squad, share your streams, or join the crew.">
+<meta property="og:title" content="Phantom Bloodline | Games, Creators & Community">
+<meta property="og:description" content="A community for players and streamers. Find a squad, share your streams, join the crew.">
 <meta property="og:image" content="https://raw.githubusercontent.com/PBjamstar/P-B/main/logo.png">
 <meta property="og:url" content="https://pbjamstar.github.io/P-B/">
 <meta name="twitter:card" content="summary_large_image">
@@ -417,7 +417,7 @@ footer { background:#030303; border-top:1px solid rgba(122,0,0,0.2); padding:4re
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
 <script>try{if(sessionStorage.getItem("pb-seen"))document.documentElement.classList.add("no-loader");sessionStorage.setItem("pb-seen","1")}catch(e){}</script>
-<link rel="stylesheet" href="upgrade.css?v=4">
+<link rel="stylesheet" href="upgrade.css?v=5">
 </head>
 <body>
 <div id="scroll-progress"></div>
@@ -451,7 +451,9 @@ footer { background:#030303; border-top:1px solid rgba(122,0,0,0.2); padding:4re
 <!-- MOBILE MENU -->
 <div class="mobile-menu" id="mobile-menu">
   <a href="#about" onclick="closeMobileMenu()">About</a>
-  <a href="#leaderboard" onclick="closeMobileMenu()">Leaderboard</a>
+  <a href="#games" onclick="closeMobileMenu()">Games</a>
+  <a href="#creators" onclick="closeMobileMenu()">Creators</a>
+  <a href="#leaderboard" onclick="closeMobileMenu()">Supporters</a>
   <a href="#timeline" onclick="closeMobileMenu()">History</a>
   <a href="#news" onclick="closeMobileMenu()">News</a>
   <a href="#discord" onclick="closeMobileMenu()">Discord</a>
@@ -466,7 +468,7 @@ footer { background:#030303; border-top:1px solid rgba(122,0,0,0.2); padding:4re
   <a href="appeal.html" onclick="closeMobileMenu()">Appeal</a>
   <a href="faq.html" onclick="closeMobileMenu()">FAQ</a>
   <a href="crew-stats.html" onclick="closeMobileMenu()">Crew Stats</a>
-  <a href="apply.html" class="cta" onclick="closeMobileMenu()">Apply Now</a>
+  <a href="apply.html" class="cta" onclick="closeMobileMenu()">Join the Crew</a>
   <a href="https://discord.gg/Pn7WB4ktjn" target="_blank" class="cta">Join Us</a>
 </div>
 
@@ -474,7 +476,9 @@ footer { background:#030303; border-top:1px solid rgba(122,0,0,0.2); padding:4re
   <a href="#hero" class="nav-brand">PHANTOM BLOODLINE</a>
   <ul class="nav-links">
     <li><a href="#about">About</a></li>
-    <li><a href="#leaderboard">Leaderboard</a></li>
+    <li><a href="#games">Games</a></li>
+    <li><a href="#creators">Creators</a></li>
+    <li><a href="#leaderboard">Supporters</a></li>
     <li><a href="#timeline">History</a></li>
     <li><a href="#news">News</a></li>
     <li><a href="#discord">Discord</a></li>
@@ -494,7 +498,7 @@ footer { background:#030303; border-top:1px solid rgba(122,0,0,0.2); padding:4re
         <a href="crew-stats.html">📊 Crew Stats</a>
       </div>
     </li>
-    <li><a href="apply.html" class="cta">Apply Now</a></li>
+    <li><a href="apply.html" class="cta">Join the Crew</a></li>
     <li><a href="https://discord.gg/Pn7WB4ktjn" target="_blank" class="cta">Join Us</a></li>
   </ul>
   <button class="nav-hamburger" id="hamburger" onclick="toggleMobileMenu()" aria-label="Menu">
@@ -508,16 +512,16 @@ footer { background:#030303; border-top:1px solid rgba(122,0,0,0.2); padding:4re
   <div class="hero-vignette"></div>
   <div class="embers" id="embers"></div>
   <div class="hero-content">
-    <div class="hero-badge">Est. Birmingham · 1919</div>
+    <div class="hero-badge">Games · Creators · Community</div>
     <div class="hero-logo-wrap">
       <img src="logo.png" alt="Phantom Bloodline" width="500" height="500" fetchpriority="high" decoding="async">
       <div class="hero-ring"></div>
     </div>
     <h1 class="hero-title">Phantom<em>Bloodline</em></h1>
-    <p class="hero-tagline">Born of Blood, Veins &amp; Shadows — The Empire Endures</p>
+    <p class="hero-tagline">A community for players and streamers — find a squad, share your streams, join the crew</p>
     <div class="hero-actions">
-      <a href="https://discord.gg/Pn7WB4ktjn" target="_blank" class="btn-primary">Join the Crew</a>
-      <a href="apply.html" class="btn-secondary">Apply Now</a>
+      <a href="https://discord.gg/Pn7WB4ktjn" target="_blank" class="btn-primary">Join the Discord</a>
+      <a href="#creators" class="btn-secondary">For Streamers</a>
       <a href="#about" class="btn-secondary">Learn More</a>
     </div>
     <div class="hero-status" id="hero-status" hidden aria-live="polite"></div>
@@ -573,12 +577,12 @@ footer { background:#030303; border-top:1px solid rgba(122,0,0,0.2); padding:4re
 <section id="leaderboard" class="section section-dark">
   <div class="container">
     <div class="section-header reveal">
-      <span class="eyebrow">Project Funding</span>
-      <h2 class="section-title">Donation Leaderboards</h2>
+      <span class="eyebrow">Thank you</span>
+      <h2 class="section-title">Community Supporters</h2>
       <div class="gold-rule"><span>✦</span></div>
     </div>
-    <div class="leaderboard-wrap reveal">
-      <div class="lb-panel">
+    <div class="leaderboard-wrap reveal" style="grid-template-columns:minmax(0,640px)">
+      <div class="lb-panel" style="display:none">
         <div class="lb-header">
           <div class="lb-title">💰 In-Game Cash</div>
           <div class="lb-total" id="lb-ingame-total">—</div>
@@ -589,7 +593,7 @@ footer { background:#030303; border-top:1px solid rgba(122,0,0,0.2); padding:4re
       </div>
       <div class="lb-panel">
         <div class="lb-header">
-          <div class="lb-title">💷 Real Money</div>
+          <div class="lb-title">💷 Supporters</div>
           <div class="lb-total" id="lb-real-total">—</div>
         </div>
         <div id="lb-real">
@@ -604,31 +608,69 @@ footer { background:#030303; border-top:1px solid rgba(122,0,0,0.2); padding:4re
   <div class="container">
     <div class="about-layout">
       <div class="reveal-l">
-        <span class="eyebrow">The Crew</span>
+        <span class="eyebrow">The Community</span>
         <h2 class="section-title" style="text-align:left;margin-bottom:1.5rem">Who We Are</h2>
         <div class="about-body">
-          <p>We are a <strong>respectful, elite</strong> Cops &amp; Robbers crew operating across FiveM EU1. Built on loyalty, brotherhood, and the relentless pursuit of dominance — Phantom Bloodline is not just a crew.</p>
-          <p>It is a <strong>legacy</strong>.</p>
+          <p>Phantom Bloodline began in <strong>2024</strong> as a Cops &amp; Robbers crew on FiveM. Today it is an <strong>open community</strong> for players of many games and for streamers and content creators.</p>
+          <p>Come to chat, find a squad, or share your streams. And if you want to play together long-term, the <strong>crew</strong> is still here — loyal, tight-knit, and always recruiting.</p>
           <div class="about-quote">
             <p>"In the shadowed alleys of the CNR world, PB faced every assault and emerged stronger. Every attack became a legend."</p>
-            <cite>— jamstar, Founder</cite>
+            <cite>— jamstar, Founder · where it began</cite>
           </div>
-          <p>Founded in <strong>2024</strong>, the crew was forged from ambition. Rivals fell. Empires crumbled. The Bloodline stood — and it always will.</p>
         </div>
       </div>
       <div class="reveal-r">
         <div class="stats-grid">
           <div class="stat-cell"><span class="stat-number">150<sup>+</sup></span><span class="stat-label">Members</span></div>
           <div class="stat-cell"><span class="stat-number">2024</span><span class="stat-label">Founded</span></div>
-          <div class="stat-cell"><span class="stat-number">EU<sup>1</sup></span><span class="stat-label">Primary Server</span></div>
-          <div class="stat-cell"><span class="stat-number">#<sup>1</sup></span><span class="stat-label">CNR Crew</span></div>
+          <div class="stat-cell"><span class="stat-number">13<sup>+</sup></span><span class="stat-label">Games</span></div>
+          <div class="stat-cell"><span class="stat-number">4</span><span class="stat-label">Stream Platforms</span></div>
         </div>
         <div class="about-img">
           <img src="background.webp" width="1024" height="1024" alt="Phantom Bloodline crew" loading="lazy" onerror="this.style.display='none'">
-          <div class="about-img-caption">Phantom Bloodline — EU1 Operations</div>
+          <div class="about-img-caption">Phantom Bloodline — Est. 2024</div>
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+<section id="games" class="section section-dark">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">Play together</span>
+      <h2 class="section-title">Find Your Squad</h2>
+    </div>
+    <p class="lead-text reveal">Pick your games in the Discord, then post in <strong>#looking-for-group</strong>. Press one button, say how many players you need, and people who play that game get pinged.</p>
+    <div class="game-chips reveal"><span class="game-chip">🪂 Fortnite</span><span class="game-chip">🎯 Valorant</span><span class="game-chip">🔫 Call of Duty</span><span class="game-chip">⛏️ Minecraft</span><span class="game-chip">🚗 GTA V</span><span class="game-chip">🧱 Roblox</span><span class="game-chip">🛡️ Apex Legends</span><span class="game-chip">⚽ Rocket League</span><span class="game-chip">⚔️ League of Legends</span><span class="game-chip">🦸 Overwatch 2</span><span class="game-chip">💣 Counter-Strike 2</span><span class="game-chip">🏟️ EA FC</span><span class="game-chip">🏃 Rob Run</span><span class="game-chip more">+ more on request</span></div>
+    <div class="steps-row reveal">
+      <div class="step-card"><span class="step-n">1</span><b>Join the Discord</b><span>Free and open to everyone.</span></div>
+      <div class="step-card"><span class="step-n">2</span><b>Pick your games</b><span>Tap a button in #custom-roles.</span></div>
+      <div class="step-card"><span class="step-n">3</span><b>Post a request</b><span>Press 🎯 in #looking-for-group.</span></div>
+    </div>
+    <div class="cta-row reveal"><a href="https://discord.gg/Pn7WB4ktjn" target="_blank" class="btn-primary">Join the Discord</a></div>
+  </div>
+</section>
+
+<section id="creators" class="section section-mid">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">For streamers &amp; creators</span>
+      <h2 class="section-title">A Home for Creators</h2>
+    </div>
+    <p class="lead-text reveal">Stream or make videos? Join Phantom Bloodline, get the <strong>Creator</strong> role and have your streams shared with the community.</p>
+    <div class="platform-grid reveal">
+      <div class="platform-card"><span class="platform-ico">🟣</span><b>Twitch</b></div>
+      <div class="platform-card"><span class="platform-ico">🔴</span><b>YouTube</b></div>
+      <div class="platform-card"><span class="platform-ico">🟢</span><b>Kick</b></div>
+      <div class="platform-card"><span class="platform-ico">🎵</span><b>TikTok</b></div>
+    </div>
+    <ul class="perk-list reveal">
+      <li>Your own Creator role and a place to share your streams</li>
+      <li>Go-live posts for the community to jump in</li>
+      <li>Collabs, shout-outs and squads to play with</li>
+    </ul>
+    <div class="cta-row reveal"><a href="https://discord.gg/Pn7WB4ktjn" target="_blank" class="btn-primary">Join and press “Streamer Sign-up”</a></div>
   </div>
 </section>
 
@@ -644,7 +686,7 @@ footer { background:#030303; border-top:1px solid rgba(122,0,0,0.2); padding:4re
       <div class="tl-item reveal"><div class="tl-left"><div class="tl-year">2024</div><div class="tl-text">Phantom Bloodline founded. The streets of FiveM EU1 would never be the same again.</div></div><div class="tl-mid"><div class="tl-dot"></div></div><div class="tl-right"></div></div>
       <div class="tl-item flip reveal"><div class="tl-left"></div><div class="tl-mid"><div class="tl-dot"></div></div><div class="tl-right"><div class="tl-year">Early 2025</div><div class="tl-text">Reached 150+ members. Became one of the most feared and respected crews on the server.</div></div></div>
       <div class="tl-item reveal"><div class="tl-left"><div class="tl-year">Mid 2025</div><div class="tl-text">Official website launched. New media campaign, gallery system, and expanded recruitment pipeline.</div></div><div class="tl-mid"><div class="tl-dot"></div></div><div class="tl-right"></div></div>
-      <div class="tl-item flip reveal"><div class="tl-left"></div><div class="tl-mid"><div class="tl-dot"></div></div><div class="tl-right"><div class="tl-year">2026 &amp; Beyond</div><div class="tl-text">Major expansion, event hosting, strategic alliances. The empire grows without limit.</div></div></div>
+      <div class="tl-item flip reveal"><div class="tl-left"></div><div class="tl-mid"><div class="tl-dot"></div></div><div class="tl-right"><div class="tl-year">2026 &amp; Beyond</div><div class="tl-text">A new chapter. With the FiveM server gone, Phantom Bloodline opens up as a community for many games and a home for streamers and creators.</div></div></div>
     </div>
   </div>
 </section>
@@ -670,20 +712,20 @@ footer { background:#030303; border-top:1px solid rgba(122,0,0,0.2); padding:4re
   <div class="container">
     <div class="section-header reveal">
       <span class="eyebrow">Community</span>
-      <h2 class="section-title">Join the Brotherhood</h2>
+      <h2 class="section-title">Join the Community</h2>
       <div class="gold-rule"><span>✦</span></div>
     </div>
     <div class="join-wrap reveal">
       <div class="join-card">
         <div class="join-icon">🩸</div>
-        <h3 class="join-heading">Ready to Prove Yourself?</h3>
-        <p class="join-text">The Phantom Bloodline is always watching. If you have what it takes — the loyalty, the grit, the hunger — step into the shadows and join the crew that never falls.</p>
+        <h3 class="join-heading">Come and Play With Us</h3>
+        <p class="join-text">Everyone is welcome. Chat, find a squad, share your streams — and if you want something more, apply to join the crew.</p>
         <div class="join-stats">
           <div class="join-stat"><span class="join-stat-num" id="discord-total">—</span><span class="join-stat-label">Members</span></div>
           <div class="join-stat-divider"></div>
           <div class="join-stat"><span class="join-stat-num" id="discord-online">—</span><span class="join-stat-label">Online Now</span></div>
           <div class="join-stat-divider"></div>
-          <div class="join-stat"><span class="join-stat-num">#1</span><span class="join-stat-label">CNR Crew</span></div>
+          <div class="join-stat"><span class="join-stat-num">13+</span><span class="join-stat-label">Games</span></div>
         </div>
         <a href="https://discord.gg/Pn7WB4ktjn" target="_blank" class="btn-primary" style="margin-top:2.5rem;display:inline-flex">Join Our Discord</a>
         <p class="join-note">You will be taken directly to the Phantom Bloodline Discord server.</p>
@@ -696,19 +738,19 @@ footer { background:#030303; border-top:1px solid rgba(122,0,0,0.2); padding:4re
   <div class="container">
     <div class="section-header reveal">
       <span class="eyebrow">The Code</span>
-      <h2 class="section-title">Laws of the Bloodline</h2>
+      <h2 class="section-title">Community Rules</h2>
       <div class="gold-rule"><span>✦</span></div>
     </div>
     <div class="rules-grid">
       <div class="rule-card reveal"><div class="rule-num">01</div><div><div class="rule-name">Respect &amp; Behaviour</div><div class="rule-desc">Show respect to all members, staff, allies, and enemies. No toxic behaviour, threats, or drama will be tolerated.</div></div></div>
-      <div class="rule-card reveal"><div class="rule-num">02</div><div><div class="rule-name">Crew Loyalty</div><div class="rule-desc">PB is family. Disloyalty or double-clanning is not allowed under any circumstances.</div></div></div>
-      <div class="rule-card reveal"><div class="rule-num">03</div><div><div class="rule-name">Activity</div><div class="rule-desc">Stay active in Discord and in-game. Inactivity for 14+ days without notice may result in removal.</div></div></div>
-      <div class="rule-card reveal"><div class="rule-num">04</div><div><div class="rule-name">Fair Gameplay</div><div class="rule-desc">Follow all CNR server rules without exception. No cheating, exploiting, or unsportsmanlike conduct.</div></div></div>
-      <div class="rule-card reveal"><div class="rule-num">05</div><div><div class="rule-name">Voice &amp; Comms</div><div class="rule-desc">Use correct channels, avoid spam, and stay organised during operations and events.</div></div></div>
-      <div class="rule-card reveal"><div class="rule-num">06</div><div><div class="rule-name">Identity</div><div class="rule-desc">Use PB tags correctly and represent the crew with pride at all times.</div></div></div>
-      <div class="rule-card reveal"><div class="rule-num">07</div><div><div class="rule-name">Media &amp; Content</div><div class="rule-desc">Do not share private crew content without permission. Protect the Phantom Bloodline image at all costs.</div></div></div>
+      <div class="rule-card reveal"><div class="rule-num">02</div><div><div class="rule-name">Crew Loyalty</div><div class="rule-desc">For crew members: PB is family. Disloyalty or double-clanning is not allowed.</div></div></div>
+      <div class="rule-card reveal"><div class="rule-num">03</div><div><div class="rule-name">Activity</div><div class="rule-desc">Crew members: stay active in Discord and in your games. Inactivity for 14+ days without notice may result in removal from the crew.</div></div></div>
+      <div class="rule-card reveal"><div class="rule-num">04</div><div><div class="rule-name">Fair Play</div><div class="rule-desc">Follow each game's own rules. No cheating, exploiting, or unsportsmanlike conduct.</div></div></div>
+      <div class="rule-card reveal"><div class="rule-num">05</div><div><div class="rule-name">Voice &amp; Comms</div><div class="rule-desc">Use correct channels, avoid spam, and stay organised during sessions and events.</div></div></div>
+      <div class="rule-card reveal"><div class="rule-num">06</div><div><div class="rule-name">Identity</div><div class="rule-desc">If you wear the PB tag, use it correctly and represent the community with pride.</div></div></div>
+      <div class="rule-card reveal"><div class="rule-num">07</div><div><div class="rule-name">Media &amp; Content</div><div class="rule-desc">Do not share private crew content without permission. Creators: post your streams in the right channel and no spam.</div></div></div>
       <div class="rule-card reveal"><div class="rule-num">08</div><div><div class="rule-name">Age Requirement</div><div class="rule-desc">You must meet the minimum age set by PB leadership. Maturity is non-negotiable.</div></div></div>
-      <div class="rule-card reveal"><div class="rule-num">09</div><div><div class="rule-name">Rank &amp; Hierarchy</div><div class="rule-desc">Respect the chain of command. Rank is earned through loyalty, conduct, and unwavering dedication.</div></div></div>
+      <div class="rule-card reveal"><div class="rule-num">09</div><div><div class="rule-name">Rank &amp; Hierarchy</div><div class="rule-desc">Crew members: respect the chain of command. Rank is earned through loyalty, conduct, and dedication.</div></div></div>
       <div class="rule-card reveal"><div class="rule-num">10</div><div><div class="rule-name">Final Word</div><div class="rule-desc">PB leadership has the final say on all matters. Terms may change. The Bloodline endures forever.</div></div></div>
     </div>
   </div>
@@ -730,7 +772,7 @@ footer { background:#030303; border-top:1px solid rgba(122,0,0,0.2); padding:4re
 <section id="how-to-join" class="join-band">
   <div class="container">
     <div class="section-header">
-      <h2 class="section-title">How to join</h2>
+      <h2 class="section-title">How to join the crew</h2>
     </div>
     <ol class="join-steps">
       <li><h3>Apply</h3><p>Fill in the application on this site.</p></li>
@@ -738,7 +780,7 @@ footer { background:#030303; border-top:1px solid rgba(122,0,0,0.2); padding:4re
       <li><h3>Earn your rank</h3><p>New members start on trial and move up the ranks through activity and loyalty.</p></li>
     </ol>
     <div class="join-cta">
-      <a href="apply.html" class="btn-primary">Apply now</a>
+      <a href="apply.html" class="btn-primary">Apply for the crew</a>
       <a href="https://discord.gg/Pn7WB4ktjn" target="_blank" rel="noopener" class="btn-secondary">Join the Discord</a>
     </div>
   </div>
@@ -767,14 +809,16 @@ footer { background:#030303; border-top:1px solid rgba(122,0,0,0.2); padding:4re
   <div class="footer-inner">
     <div class="footer-brand">
       <span class="brand-name">Phantom Bloodline</span>
-      <span class="brand-est">Est. Birmingham · 1919 · FiveM EU1</span>
-      <p>Born of blood, veins and shadows. We are family, we are legacy, we are the Phantom Bloodline.</p>
+      <span class="brand-est">Est. 2024 · Games · Creators · Community</span>
+      <p>Born of blood, veins and shadows. A community for players and streamers.</p>
     </div>
     <div class="footer-nav">
       <h4>Navigate</h4>
       <ul>
         <li><a href="#about">About</a></li>
-    <li><a href="#leaderboard">Leaderboard</a></li>
+        <li><a href="#games">Games</a></li>
+        <li><a href="#creators">Creators</a></li>
+        <li><a href="#leaderboard">Supporters</a></li>
         <li><a href="#timeline">History</a></li>
         <li><a href="#news">News</a></li>
         <li><a href="#discord">Discord</a></li>
@@ -791,13 +835,13 @@ footer { background:#030303; border-top:1px solid rgba(122,0,0,0.2); padding:4re
     </div>
     <div class="footer-join">
       <h4>Join Us</h4>
-      <p>Ready to prove yourself? The Bloodline is always watching. Step into the shadows.</p>
+      <p>Find a squad, share your streams, or join the crew.</p>
       <a href="https://discord.gg/Pn7WB4ktjn" target="_blank" class="btn-primary">Join Discord</a>
     </div>
   </div>
   <div class="footer-copy">
-    <span>© 2026 Phantom Bloodline Crew. All rights reserved.</span>
-    <span>FiveM EU1 · CNR</span>
+    <span>© 2026 Phantom Bloodline. All rights reserved.</span>
+    <span>Games · Creators · Community</span>
   </div>
 </footer>
 
@@ -1209,7 +1253,7 @@ async function loadStats() {
 }
 loadStats();
 </script>
-<a class="mobile-apply" href="apply.html">Apply to join</a>
+<a class="mobile-apply" href="https://discord.gg/Pn7WB4ktjn" target="_blank" rel="noopener">Join the Discord</a>
 <script src="site.js?v=1" defer></script>
 </body>
 </html>
