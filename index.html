@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script>try{if(localStorage.getItem("pb-theme")==="light")document.documentElement.setAttribute("data-theme","light");var l=localStorage.getItem("pb-lang");if(l)document.documentElement.setAttribute("lang",l)}catch(e){}</script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Phantom Bloodline | Games, Creators &amp; Community</title>
 <meta name="description" content="A community for players and streamers. Find a squad, share your streams, join P-B VIP.">
@@ -26,7 +28,7 @@
 
 <link rel="preload" as="font" type="font/woff2" href="big-shoulders-display-latin-900-normal.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="newsreader-latin-400-normal.woff2" crossorigin>
-<link rel="stylesheet" href="pb.css?v=7">
+<link rel="stylesheet" href="pb.css?v=8">
 <link rel="stylesheet" href="home.css?v=6">
 <style>
 .streamer-strip{margin-top:3rem;padding-top:1.6rem;border-top:2px solid #1c1412}
@@ -71,7 +73,7 @@
       <div class="mega-menu">
         <a href="#ranks">Team</a>
         <a href="#staff">Staff</a>
-        <a href="streamers.html">Streamers</a>
+        <a href="streamers.html">Streamers</a><a href="welcome.html">Welcome tour</a>
         <a href="roster.html">Roster</a>
         <a href="former-members.html">Alumni</a>
         <a href="news.html">Announcements</a>
@@ -95,7 +97,7 @@
   <a href="#news" onclick="closeMobileMenu()">News</a>
   <a href="#vip" onclick="closeMobileMenu()">P‑B VIP</a>
   <a href="#rules" onclick="closeMobileMenu()">Rules</a>
-  <a href="streamers.html" class="sub">Streamers</a>
+  <a href="streamers.html" class="sub">Streamers</a><a href="welcome.html" class="sub">Welcome tour</a>
   <a href="faq.html" class="sub">FAQ</a>
   <a href="roster.html" class="sub">Roster</a>
   <a href="news.html" class="sub">Announcements</a>
@@ -154,6 +156,7 @@
         <li><b>Post a request</b><span>Press the 🎯 button in #looking-for-group.</span></li>
       </ol>
       <a class="btn btn-solid" href="https://discord.gg/Pn7WB4ktjn" target="_blank" rel="noopener">Join the Discord</a>
+      <a class="btn btn-line" href="welcome.html">Welcome tour</a>
     </div>
     <figure class="dc" aria-label="Example of a looking-for-group request in Discord">
       <div class="dc-head"><img src="logo-256.png" loading="lazy" alt="" width="40" height="40"><b>Phantom Bloodline bot</b><span class="dc-app">APP</span><time>Today at 20:12</time></div>
@@ -322,7 +325,7 @@
       </div>
       <nav aria-label="Footer">
         <a href="#games">Games</a><a href="#creators">Creators</a><a href="#news">News</a><a href="#vip">P‑B VIP</a><a href="#rules">Rules</a><a href="#ranks">Team</a><a href="#staff">Staff</a>
-        <a href="streamers.html">Streamers</a><a href="roster.html">Roster</a><a href="former-members.html">Alumni</a><a href="faq.html">FAQ</a><a href="status.html">Bot status</a><a href="blacklist.html">Blacklist</a><a href="appeal.html">Appeal</a>
+        <a href="streamers.html">Streamers</a><a href="welcome.html">Welcome tour</a><a href="roster.html">Roster</a><a href="former-members.html">Alumni</a><a href="faq.html">FAQ</a><a href="status.html">Bot status</a><a href="blacklist.html">Blacklist</a><a href="appeal.html">Appeal</a>
       </nav>
     </div>
     <div class="foot-copy"><span>© 2026 Phantom Bloodline. All rights reserved.</span><span>Founded 2024</span></div>
@@ -448,5 +451,6 @@ getJSON('data/donations.json').then(d => {
   $('lb-real').innerHTML = list.length ? list.map((e, i) => `<li><b>${i + 1}</b><span>${esc(e.username)}</span><em>${gbp(e.total)}</em></li>`).join('') : '<li class="empty">No supporters listed yet.</li>';
 }).catch(() => { $('lb-real').innerHTML = '<li class="empty">Supporters are unavailable right now.</li>'; });
 </script>
+<script src="pb-ui.js?v=1"></script>
 </body>
 </html>

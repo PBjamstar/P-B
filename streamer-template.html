@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base href="https://pbjamstar.github.io/P-B/">
+<meta charset="UTF-8">
+<script>try{if(localStorage.getItem("pb-theme")==="light")document.documentElement.setAttribute("data-theme","light");var l=localStorage.getItem("pb-lang");if(l)document.documentElement.setAttribute("lang",l)}catch(e){}</script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{NAME}} | Streamer at Phantom Bloodline</title>
+<meta name="description" content="{{NAME}} streams with the Phantom Bloodline community. Follow their channels and see when they are live.">
+<link rel="canonical" href="https://pbjamstar.github.io/P-B/s/{{ID}}.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Phantom Bloodline">
+<meta property="og:title" content="{{NAME}} | Streamer at Phantom Bloodline">
+<meta property="og:description" content="Follow {{NAME}} and see when they are live. Part of the Phantom Bloodline community.">
+<meta property="og:url" content="https://pbjamstar.github.io/P-B/s/{{ID}}.html">
+<meta property="og:image" content="{{IMAGE}}">
+<meta property="og:image:alt" content="{{NAME}}">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{{NAME}} | Streamer at Phantom Bloodline">
+<meta name="twitter:description" content="Follow {{NAME}} and see when they are live. Part of the Phantom Bloodline community.">
+<meta name="twitter:image" content="{{IMAGE}}">
+<meta name="theme-color" content="#8a0000">
+<link rel="icon" type="image/png" href="logo-256.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+
+<link rel="preload" as="font" type="font/woff2" href="big-shoulders-display-latin-900-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="newsreader-latin-400-normal.woff2" crossorigin>
+<link rel="stylesheet" href="pb.css?v=8">
+<link rel="stylesheet" href="home.css?v=6">
+<style>
+.pg{padding:9rem 0 5rem;background:var(--soot)}
+.pg h1{font-family:var(--display);font-weight:900;font-size:clamp(3.2rem,9vw,7rem);line-height:.92;text-transform:uppercase;margin:0 0 1rem}
+.pg .lede{color:var(--ash);margin-bottom:1.2rem}
+.pg h2{font-family:var(--display);font-weight:900;font-size:clamp(1.6rem,3.4vw,2.4rem);text-transform:uppercase;margin:2.8rem 0 1rem;display:flex;align-items:center;gap:.7rem}
+.dot{width:.8rem;height:.8rem;border-radius:50%;background:var(--blood-hot);box-shadow:0 0 0 4px rgba(210,31,43,.25);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(210,31,43,0)}}
+@media (prefers-reduced-motion:reduce){.dot{animation:none}}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr));gap:1rem}
+.card{border:2px solid var(--line);background:var(--coal);padding:1.1rem;display:flex;flex-direction:column;gap:.9rem}
+.card.live{border-color:var(--blood-hot)}
+.who{display:flex;align-items:center;gap:.9rem}
+.who img,.who .ph{width:60px;height:60px;border-radius:50%;object-fit:cover;background:#2a1c1c;display:grid;place-items:center;font-size:1.6rem;flex:none}
+.who b{font-family:var(--display);font-weight:900;font-size:1.7rem;text-transform:uppercase;line-height:1;overflow-wrap:anywhere}
+.badge{display:inline-flex;align-items:center;gap:.4rem;margin-top:.3rem;background:var(--blood-hot);color:#fff;font-family:var(--display);font-weight:800;letter-spacing:.06em;font-size:.95rem;padding:.12rem .55rem;text-transform:uppercase;text-decoration:none}
+.now{margin:0;color:var(--ash);font-size:1.02rem;line-height:1.4}
+.now b{color:var(--bone);font-weight:600}
+.links{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:auto}
+.links a{font-family:var(--display);font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:1rem;color:var(--bone);text-decoration:none;border:2px solid var(--line);padding:.3rem .8rem}
+.links a:hover{border-color:var(--bone)}
+.links a.tw:hover{border-color:#9146ff}.links a.yt:hover{border-color:#ff3b30}.links a.ki:hover{border-color:#53fc18}.links a.tt:hover{border-color:#25f4ee}
+.none{color:var(--ash);margin:0}
+.empty{border:2px dashed var(--line);padding:2rem;max-width:40rem}
+.empty p{margin:0 0 1.2rem;color:var(--ash);font-size:1.15rem;line-height:1.55}
+ .prof{display:flex;gap:1.4rem;align-items:center;flex-wrap:wrap;margin-bottom:1.6rem}
+.prof img,.prof .ph{width:min(34vw,9rem);aspect-ratio:1;border-radius:50%;object-fit:cover;background:#2a1c1c;display:grid;place-items:center;font-size:3rem;border:4px solid var(--blood)}
+.prof h1{margin:0;overflow-wrap:anywhere}
+.prof .badge{margin-top:.6rem;font-size:1.15rem}
+.big-links{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.2rem 0}
+.big-links a{font-family:var(--display);font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:1.25rem;color:var(--bone);text-decoration:none;border:2px solid var(--line);padding:.6rem 1.3rem}
+.big-links a:hover{border-color:var(--bone)}
+.big-links a.tw:hover{border-color:#9146ff}.big-links a.yt:hover{border-color:#ff3b30}.big-links a.ki:hover{border-color:#53fc18}.big-links a.tt:hover{border-color:#25f4ee}
+.now2{font-size:1.25rem;margin:.4rem 0 0}
+.acts{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.4rem}
+</style>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav id="nav" aria-label="Main">
+  <a href="index.html" class="nav-brand">Phantom Bloodline</a>
+  <ul class="nav-links">
+    <li><a href="index.html#games">Games</a></li>
+    <li><a href="index.html#creators">Creators</a></li>
+    <li><a href="index.html#news">News</a></li>
+    <li><a href="index.html#vip">P‑B VIP</a></li>
+    <li><a href="index.html#rules">Rules</a></li>
+    <li class="nav-more-wrap">
+      <button type="button" class="nav-more-trigger" aria-haspopup="true">More</button>
+      <div class="mega-menu">
+        <a href="index.html#ranks">Team</a>
+        <a href="index.html#staff">Staff</a>
+        <a href="streamers.html">Streamers</a><a href="welcome.html">Welcome tour</a>
+        <a href="roster.html">Roster</a>
+        <a href="former-members.html">Alumni</a>
+        <a href="news.html">Announcements</a>
+        <a href="faq.html">FAQ</a>
+        <a href="status.html">Bot status</a>
+        <a href="stats.html">Stats</a>
+        <a href="blacklist.html">Blacklist</a>
+        <a href="appeal.html">Appeal</a>
+      </div>
+    </li>
+    <li><a href="apply.html" class="cta ghost">Join P-B VIP</a></li>
+    <li><a href="https://discord.gg/Pn7WB4ktjn" target="_blank" rel="noopener" class="cta">Join the Discord</a></li>
+  </ul>
+  <button class="nav-hamburger" id="hamburger" onclick="toggleMobileMenu()" aria-label="Menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html#games" onclick="closeMobileMenu()">Games</a>
+  <a href="index.html#creators" onclick="closeMobileMenu()">Creators</a>
+  <a href="index.html#news" onclick="closeMobileMenu()">News</a>
+  <a href="index.html#vip" onclick="closeMobileMenu()">P‑B VIP</a>
+  <a href="index.html#rules" onclick="closeMobileMenu()">Rules</a>
+  <a href="streamers.html" class="sub">Streamers</a><a href="welcome.html" class="sub">Welcome tour</a>
+  <a href="faq.html" class="sub">FAQ</a>
+  <a href="roster.html" class="sub">Roster</a>
+  <a href="news.html" class="sub">Announcements</a>
+  <a href="former-members.html" class="sub">Alumni</a>
+  <a href="blacklist.html" class="sub">Blacklist &amp; appeal</a>
+  <a href="apply.html" class="cta" style="background:transparent;border:2px solid var(--line)">Join P-B VIP</a>
+  <a href="https://discord.gg/Pn7WB4ktjn" target="_blank" rel="noopener" class="cta" style="margin-top:.6rem">Join the Discord</a>
+</div>
+
+<main class="pg" id="main">
+<div class="wrapper">
+  <div class="prof">
+    {{AVATAR_TAG}}
+    <div>
+      <h1>{{NAME}}</h1>
+      <div id="live" hidden></div>
+    </div>
+  </div>
+  <p class="now2" id="now2"></p>
+  <div class="big-links" id="links"></div>
+  <div class="acts">
+    <button type="button" class="btn btn-solid" id="share">Share this page</button>
+    <a class="btn btn-line" href="streamers.html">All streamers</a>
+    <a class="btn btn-line" href="https://discord.gg/Pn7WB4ktjn" target="_blank" rel="noopener">Join the Discord</a>
+  </div>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrapper">
+    <div class="foot-grid">
+      <div>
+        <div class="name">Phantom Bloodline</div>
+        <p>Born of blood, veins and shadows. A community for players and streamers.</p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="index.html#games">Games</a><a href="index.html#creators">Creators</a><a href="index.html#news">News</a><a href="index.html#vip">P‑B VIP</a><a href="index.html#rules">Rules</a><a href="index.html#ranks">Team</a><a href="index.html#staff">Staff</a>
+        <a href="streamers.html">Streamers</a><a href="welcome.html">Welcome tour</a><a href="roster.html">Roster</a><a href="former-members.html">Alumni</a><a href="faq.html">FAQ</a><a href="status.html">Bot status</a><a href="blacklist.html">Blacklist</a><a href="appeal.html">Appeal</a>
+      </nav>
+    </div>
+    <div class="foot-copy"><span>© 2026 Phantom Bloodline. All rights reserved.</span><span>Founded 2024</span></div>
+  </div>
+</footer>
+
+<div id="cookie-banner" role="dialog" aria-label="Cookie notice">
+  <p class="cookie-text">We use cookies to improve your experience. By continuing, you agree to our use of cookies. <a href="#">Learn more</a></p>
+  <div class="cookie-btns">
+    <button class="cookie-btn cookie-accept" onclick="acceptCookies()">Accept</button>
+    <button class="cookie-btn" onclick="declineCookies()">Decline</button>
+  </div>
+</div>
+<button class="to-top" id="to-top" aria-label="Back to top" onclick="window.scrollTo({top:0})">↑</button>
+
+<script>
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id => document.getElementById(id);
+const getJSON = u => fetch(u.startsWith('data/') ? u + (u.includes('?') ? '&' : '?') + 't=' + Math.floor(Date.now() / 60000) : u).then(r => r.ok ? r.json() : Promise.reject());
+function toggleMobileMenu() { const o = $('mobile-menu').classList.toggle('open'); $('hamburger').classList.toggle('open', o); $('hamburger').setAttribute('aria-expanded', o); }
+function closeMobileMenu() { $('mobile-menu').classList.remove('open'); $('hamburger').classList.remove('open'); $('hamburger').setAttribute('aria-expanded', 'false'); }
+function acceptCookies() { try { localStorage.setItem('pb-cookie-pref', 'accepted'); } catch {} $('cookie-banner').classList.remove('show'); }
+function declineCookies() { try { localStorage.setItem('pb-cookie-pref', 'declined'); } catch {} $('cookie-banner').classList.remove('show'); }
+try { if (!localStorage.getItem('pb-cookie-pref')) setTimeout(() => { const c = $('cookie-banner'); if (c) c.classList.add('show'); }, 2500); } catch {}
+addEventListener('scroll', () => $('to-top').classList.toggle('show', scrollY > 900), { passive: true });
+
+const ID = '{{ID}}', PLAT = { twitch: ['Twitch', 'tw'], youtube: ['YouTube', 'yt'], kick: ['Kick', 'ki'], tiktok: ['TikTok', 'tt'] };
+const safeUrl = u => { try { const x = new URL(u); return x.protocol === 'https:' ? x.href : ''; } catch { return ''; } };
+function load() {
+  getJSON('data/streamer-links.json').then(d => {
+    const x = ((d && d.streamers) || {})[ID] || {}, links = x.links || {}, live = x.live, lu = live && safeUrl(live.url);
+    $('links').innerHTML = Object.keys(links).filter(k => PLAT[k] && safeUrl(links[k])).map(k => `<a class="${PLAT[k][1]}" href="${esc(safeUrl(links[k]))}" target="_blank" rel="noopener">${PLAT[k][0]}</a>`).join('') || '<span class="none">No channels linked yet.</span>';
+    const L = $('live');
+    if (lu) { L.hidden = false; L.innerHTML = `<a class="badge" href="${esc(lu)}" target="_blank" rel="noopener"><i class="dot" style="width:.5rem;height:.5rem"></i>Live on ${esc((PLAT[live.platform] || [live.platform])[0])}</a>`; $('now2').innerHTML = (live.title ? `<b>${esc(live.title)}</b>` : '') + (live.title && live.game ? ' · ' : '') + esc(live.game || ''); }
+    else { L.hidden = true; $('now2').textContent = ''; }
+  }).catch(() => { $('links').innerHTML = '<span class="none">No channels linked yet.</span>'; });
+}
+load(); setInterval(load, 60000);
+$('share').onclick = () => {
+  const u = location.href, data = { title: document.title, url: u };
+  if (navigator.share) navigator.share(data).catch(() => {});
+  else if (navigator.clipboard) navigator.clipboard.writeText(u).then(() => { $('share').textContent = 'Link copied'; setTimeout(() => $('share').textContent = 'Share this page', 2000); });
+};
+</script>
+<script src="pb-ui.js?v=1"></script>
+</body>
+</html>

@@ -143,3 +143,34 @@ table th { font-family: var(--display); font-weight: 800; letter-spacing: 0.05em
 .skip-link:focus { top: .75rem; }
 html { -webkit-text-size-adjust: 100%; }
 @media (max-width: 700px) { .mobile-menu a { min-height: 44px; display: flex; align-items: center; } }
+
+/* ───────── Light theme (chosen with the sun/moon button; dark stays the default) ───────── */
+html[data-theme="light"] {
+  --soot: #f5efe3; --coal: #fbf7ee; --wine: #ecdcd0; --paper: #e4d8c1;
+  --bone: #1c1412; --ash: #5b4f48; --line: rgba(28, 20, 18, 0.22);
+  --smoke: #f5efe3; --ash-old: #fbf7ee; --white: #1c1412; --parchment: #3a2d28; --pale: #5b4f48;
+  --blood: #a5111b; --blood-hot: #c41a26; --ember: #b5301a; --blood-bright: #b5301a; --gold: #b5301a; --gold-light: #8f2a18; --gold-dim: #8a2d22;
+  color-scheme: light;
+}
+html[data-theme="light"] #nav, html[data-theme="light"] #nav.solid { background: rgba(245, 239, 227, 0.94); }
+html[data-theme="light"] .hero { background-image: radial-gradient(ellipse at 80% 20%, rgba(196, 26, 38, 0.14), transparent 60%); }
+html[data-theme="light"] .final-foot .btn-solid { color: #ece3d1; }
+html[data-theme="light"] .final-foot .btn-line:hover { color: #ece3d1; }
+html[data-theme="light"] .ticker { color: #140607; }
+html[data-theme="light"] .btn-primary, html[data-theme="light"] .btn-solid, html[data-theme="light"] .cta, html[data-theme="light"] .submit-btn, html[data-theme="light"] .mobile-menu .cta, html[data-theme="light"] .badge { color: #fff; }
+html[data-theme="light"] .nav-links .cta.ghost { color: var(--bone); }
+html[data-theme="light"] .mobile-menu { background: var(--soot); }
+html[data-theme="light"] .cookie-banner, html[data-theme="light"] #cookie-banner { background: var(--coal); }
+html[data-theme="light"] .sec-wine, html[data-theme="light"] .sec-coal { color: var(--bone); }
+html[data-theme="light"] .person img, html[data-theme="light"] .person .ph { filter: none; }
+
+/* ───────── Theme + language controls (added by pb-ui.js) ───────── */
+.pb-ui { display: flex; align-items: center; gap: .5rem; margin-left: 1rem; }
+.pb-theme, .pb-lang { background: none; color: var(--bone); border: 2px solid var(--line); height: 2.5rem; font-family: var(--display); font-weight: 800; letter-spacing: .06em; text-transform: uppercase; font-size: 1rem; cursor: pointer; }
+.pb-theme { width: 2.5rem; display: grid; place-items: center; padding: 0; }
+.pb-theme:hover, .pb-lang:hover { border-color: var(--bone); }
+.pb-theme svg { width: 1.2rem; height: 1.2rem; }
+.pb-lang { padding: 0 .5rem; max-width: 5.2rem; }
+.pb-lang option { color: #1c1412; background: #f5efe3; text-transform: none; }
+.pb-ui-mobile { display: none; }
+@media (max-width: 1080px) { .pb-ui { margin-left: auto; } .pb-ui + .nav-hamburger { margin-left: .4rem; } .pb-ui .pb-lang { display: none; } .pb-ui-mobile { display: flex; align-items: center; gap: .6rem; margin-top: 1.4rem; } .pb-ui-mobile .pb-lang { display: block; max-width: none; height: 2.8rem; font-size: 1.2rem; } }

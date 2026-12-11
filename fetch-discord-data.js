@@ -267,6 +267,25 @@ async function main() {
     })).sort((a, b) => a.name.localeCompare(b.name)) : [];
     fs.writeFileSync('data/streamers.json', JSON.stringify(streamers, null, 2));
     console.log(`✅ Streamers saved: ${streamers.length}`);
+
+    // One small page per streamer, so a shared link gets a proper preview (their name and avatar) in Discord, X and WhatsApp
+    try {
+      const tpl = fs.readFileSync('streamer-template.html', 'utf8');
+      const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      fs.mkdirSync('s', { recursive: true });
+      const keep = new Set();
+      for (const s of streamers) {
+        if (!/^\d{5,25}$/.test(String(s.id))) continue;
+        const okAvatar = /^https:\/\/cdn\.discordapp\.com\//.test(s.avatar || '');
+        const image = okAvatar ? s.avatar : 'https://pbjamstar.github.io/P-B/og-image.jpg';
+        const avatarTag = okAvatar ? `<img src="${esc(s.avatar)}" alt="" width="144" height="144">` : '<div class="ph">🎥</div>';
+        const page = tpl.split('{{NAME}}').join(esc(s.name)).split('{{ID}}').join(String(s.id)).split('{{IMAGE}}').join(esc(image)).split('{{AVATAR_TAG}}').join(avatarTag);
+        fs.writeFileSync(`s/${s.id}.html`, page);
+        keep.add(`${s.id}.html`);
+      }
+      for (const f of fs.readdirSync('s')) if (f.endsWith('.html') && !keep.has(f)) fs.unlinkSync(`s/${f}`);
+      console.log(`✅ Streamer pages written: ${keep.size}`);
+    } catch (err) { console.warn('⚠️ Streamer pages failed:', err.message); }
   } catch (err) {
     console.warn('⚠️ Streamers export failed:', err.message);
     fs.writeFileSync('data/streamers.json', JSON.stringify([], null, 2));

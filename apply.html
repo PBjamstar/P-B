@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script>try{if(localStorage.getItem("pb-theme")==="light")document.documentElement.setAttribute("data-theme","light");var l=localStorage.getItem("pb-lang");if(l)document.documentElement.setAttribute("lang",l)}catch(e){}</script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Apply for P-B VIP | Phantom Bloodline</title>
 <meta name="description" content="Apply to join P-B VIP, the members-only group (18+) inside the Phantom Bloodline gaming and streaming community.">
@@ -148,7 +150,7 @@ textarea{resize:vertical;min-height:110px;line-height:1.6;}
 }
 </style>
 <link rel="stylesheet" href="upgrade.css?v=5">
-<link rel="stylesheet" href="pb.css?v=7">
+<link rel="stylesheet" href="pb.css?v=8">
 </head>
 <body>
 
@@ -175,7 +177,7 @@ textarea{resize:vertical;min-height:110px;line-height:1.6;}
       <div class="mega-menu">
         <a href="index.html#ranks">Team</a>
         <a href="index.html#staff">Staff</a>
-        <a href="streamers.html">Streamers</a>
+        <a href="streamers.html">Streamers</a><a href="welcome.html">Welcome tour</a>
         <a href="roster.html">Roster</a>
         <a href="former-members.html">Alumni</a>
         <a href="news.html">Announcements</a>
@@ -199,7 +201,7 @@ textarea{resize:vertical;min-height:110px;line-height:1.6;}
   <a href="index.html#news" onclick="closeMobileMenu()">News</a>
   <a href="index.html#vip" onclick="closeMobileMenu()">P‑B VIP</a>
   <a href="index.html#rules" onclick="closeMobileMenu()">Rules</a>
-  <a href="streamers.html" class="sub">Streamers</a>
+  <a href="streamers.html" class="sub">Streamers</a><a href="welcome.html" class="sub">Welcome tour</a>
   <a href="faq.html" class="sub">FAQ</a>
   <a href="roster.html" class="sub">Roster</a>
   <a href="news.html" class="sub">Announcements</a>
@@ -528,5 +530,6 @@ function showSuccess(){
 });
 </script>
 <script>function toggleMobileMenu(){var m=document.getElementById("mobile-menu"),b=document.getElementById("hamburger");var o=m.classList.toggle("open");b.classList.toggle("open",o);b.setAttribute("aria-expanded",o)}function closeMobileMenu(){document.getElementById("mobile-menu").classList.remove("open");document.getElementById("hamburger").classList.remove("open")}</script>
+<script src="pb-ui.js?v=1"></script>
 </body>
 </html>

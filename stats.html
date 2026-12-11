@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script>try{if(localStorage.getItem("pb-theme")==="light")document.documentElement.setAttribute("data-theme","light");var l=localStorage.getItem("pb-lang");if(l)document.documentElement.setAttribute("lang",l)}catch(e){}</script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Community stats | Phantom Bloodline</title>
 <meta name="description" content="Numbers from the Phantom Bloodline community: members, P-B VIP, team and supporters.">
@@ -129,7 +131,7 @@ body::after { content:''; position:fixed; inset:0; background-image:url("data:im
 @media (max-width: 600px) { .bar-row { grid-template-columns: 120px 1fr 32px; gap: 0.6rem; } }
 </style>style>
 <link rel="stylesheet" href="upgrade.css?v=5">
-<link rel="stylesheet" href="pb.css?v=7">
+<link rel="stylesheet" href="pb.css?v=8">
 </head>
 <body>
 <div id="scroll-progress"></div>
@@ -148,7 +150,7 @@ body::after { content:''; position:fixed; inset:0; background-image:url("data:im
       <div class="mega-menu">
         <a href="index.html#ranks">Team</a>
         <a href="index.html#staff">Staff</a>
-        <a href="streamers.html">Streamers</a>
+        <a href="streamers.html">Streamers</a><a href="welcome.html">Welcome tour</a>
         <a href="roster.html">Roster</a>
         <a href="former-members.html">Alumni</a>
         <a href="news.html">Announcements</a>
@@ -172,7 +174,7 @@ body::after { content:''; position:fixed; inset:0; background-image:url("data:im
   <a href="index.html#news" onclick="closeMobileMenu()">News</a>
   <a href="index.html#vip" onclick="closeMobileMenu()">P‑B VIP</a>
   <a href="index.html#rules" onclick="closeMobileMenu()">Rules</a>
-  <a href="streamers.html" class="sub">Streamers</a>
+  <a href="streamers.html" class="sub">Streamers</a><a href="welcome.html" class="sub">Welcome tour</a>
   <a href="faq.html" class="sub">FAQ</a>
   <a href="roster.html" class="sub">Roster</a>
   <a href="news.html" class="sub">Announcements</a>
@@ -264,5 +266,6 @@ const gbp = n => '£' + Number(n).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',
 })();
 </script>
 <a class="mobile-apply" href="https://discord.gg/Pn7WB4ktjn" target="_blank" rel="noopener">Join the Discord</a>
+<script src="pb-ui.js?v=1"></script>
 </body>
 </html>

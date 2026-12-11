@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script>try{if(localStorage.getItem("pb-theme")==="light")document.documentElement.setAttribute("data-theme","light");var l=localStorage.getItem("pb-lang");if(l)document.documentElement.setAttribute("lang",l)}catch(e){}</script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Streamers | Phantom Bloodline</title>
 <meta name="description" content="The streamers and creators in the Phantom Bloodline community. See who is live right now and follow their channels.">
@@ -26,7 +28,7 @@
 
 <link rel="preload" as="font" type="font/woff2" href="big-shoulders-display-latin-900-normal.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="newsreader-latin-400-normal.woff2" crossorigin>
-<link rel="stylesheet" href="pb.css?v=7">
+<link rel="stylesheet" href="pb.css?v=8">
 <link rel="stylesheet" href="home.css?v=6">
 <style>
 .pg{padding:9rem 0 5rem;background:var(--soot)}
@@ -42,6 +44,7 @@
 .who{display:flex;align-items:center;gap:.9rem}
 .who img,.who .ph{width:60px;height:60px;border-radius:50%;object-fit:cover;background:#2a1c1c;display:grid;place-items:center;font-size:1.6rem;flex:none}
 .who b{font-family:var(--display);font-weight:900;font-size:1.7rem;text-transform:uppercase;line-height:1;overflow-wrap:anywhere}
+.pname{color:inherit;text-decoration:none}.pname:hover{text-decoration:underline;text-decoration-thickness:3px}
 .badge{display:inline-flex;align-items:center;gap:.4rem;margin-top:.3rem;background:var(--blood-hot);color:#fff;font-family:var(--display);font-weight:800;letter-spacing:.06em;font-size:.95rem;padding:.12rem .55rem;text-transform:uppercase;text-decoration:none}
 .now{margin:0;color:var(--ash);font-size:1.02rem;line-height:1.4}
 .now b{color:var(--bone);font-weight:600}
@@ -70,7 +73,7 @@
       <div class="mega-menu">
         <a href="index.html#ranks">Team</a>
         <a href="index.html#staff">Staff</a>
-        <a href="streamers.html">Streamers</a>
+        <a href="streamers.html">Streamers</a><a href="welcome.html">Welcome tour</a>
         <a href="roster.html">Roster</a>
         <a href="former-members.html">Alumni</a>
         <a href="news.html">Announcements</a>
@@ -94,7 +97,7 @@
   <a href="index.html#news" onclick="closeMobileMenu()">News</a>
   <a href="index.html#vip" onclick="closeMobileMenu()">P‑B VIP</a>
   <a href="index.html#rules" onclick="closeMobileMenu()">Rules</a>
-  <a href="streamers.html" class="sub">Streamers</a>
+  <a href="streamers.html" class="sub">Streamers</a><a href="welcome.html" class="sub">Welcome tour</a>
   <a href="faq.html" class="sub">FAQ</a>
   <a href="roster.html" class="sub">Roster</a>
   <a href="news.html" class="sub">Announcements</a>
@@ -132,7 +135,7 @@
       </div>
       <nav aria-label="Footer">
         <a href="index.html#games">Games</a><a href="index.html#creators">Creators</a><a href="index.html#news">News</a><a href="index.html#vip">P‑B VIP</a><a href="index.html#rules">Rules</a><a href="index.html#ranks">Team</a><a href="index.html#staff">Staff</a>
-        <a href="streamers.html">Streamers</a><a href="roster.html">Roster</a><a href="former-members.html">Alumni</a><a href="faq.html">FAQ</a><a href="status.html">Bot status</a><a href="blacklist.html">Blacklist</a><a href="appeal.html">Appeal</a>
+        <a href="streamers.html">Streamers</a><a href="welcome.html">Welcome tour</a><a href="roster.html">Roster</a><a href="former-members.html">Alumni</a><a href="faq.html">FAQ</a><a href="status.html">Bot status</a><a href="blacklist.html">Blacklist</a><a href="appeal.html">Appeal</a>
       </nav>
     </div>
     <div class="foot-copy"><span>© 2026 Phantom Bloodline. All rights reserved.</span><span>Founded 2024</span></div>
@@ -170,7 +173,7 @@ function card(p) {
   const badge = liveUrl ? `<a class="badge" href="${esc(liveUrl)}" target="_blank" rel="noopener"><i class="dot" style="width:.5rem;height:.5rem"></i>Live on ${esc((PLAT[live.platform] || [live.platform])[0])}</a>` : '';
   const now = liveUrl && (live.title || live.game) ? `<p class="now">${live.title ? `<b>${esc(live.title)}</b>` : ''}${live.title && live.game ? '<br>' : ''}${live.game ? esc(live.game) : ''}</p>` : '';
   const btns = Object.entries(links).filter(([k]) => PLAT[k] && safeUrl(links[k])).map(([k, u]) => `<a class="${PLAT[k][1]}" href="${esc(safeUrl(u))}" target="_blank" rel="noopener">${PLAT[k][0]}</a>`).join('');
-  return `<div class="card${liveUrl ? ' live' : ''}"><div class="who">${img}<div><b>${esc(p.name)}</b><br>${badge}</div></div>${now}<div class="links">${btns || '<span class="none">Find them in the Discord</span>'}</div></div>`;
+  return `<div class="card${liveUrl ? ' live' : ''}"><div class="who">${img}<div><b><a class="pname" href="s/${esc(p.id)}.html">${esc(p.name)}</a></b><br>${badge}</div></div>${now}<div class="links">${btns || '<span class="none">Find them in the Discord</span>'}</div></div>`;
 }
 function render() {
   $('loading').hidden = true;
@@ -185,5 +188,6 @@ getJSON('data/streamers.json').then(list => { people = (Array.isArray(list) ? li
   .then(loadExtra).then(render);
 setInterval(() => loadExtra().then(render), 60000);
 </script>
+<script src="pb-ui.js?v=1"></script>
 </body>
 </html>

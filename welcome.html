@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>try{if(localStorage.getItem("pb-theme")==="light")document.documentElement.setAttribute("data-theme","light");var l=localStorage.getItem("pb-lang");if(l)document.documentElement.setAttribute("lang",l)}catch(e){}</script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome tour | Phantom Bloodline</title>
+<meta name="description" content="A two-minute tour for new members: join the Discord, find your people, share your streams and learn about P-B VIP.">
+<link rel="canonical" href="https://pbjamstar.github.io/P-B/welcome.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Phantom Bloodline">
+<meta property="og:title" content="Welcome tour | Phantom Bloodline">
+<meta property="og:description" content="Six quick steps to get started in the Phantom Bloodline community.">
+<meta property="og:url" content="https://pbjamstar.github.io/P-B/welcome.html">
+<meta property="og:image" content="https://pbjamstar.github.io/P-B/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Phantom Bloodline: games, creators and community">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Welcome tour | Phantom Bloodline">
+<meta name="twitter:description" content="Six quick steps to get started in the Phantom Bloodline community.">
+<meta name="twitter:image" content="https://pbjamstar.github.io/P-B/og-image.jpg">
+<meta name="theme-color" content="#8a0000">
+<link rel="icon" type="image/png" href="logo-256.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+
+<link rel="preload" as="font" type="font/woff2" href="big-shoulders-display-latin-900-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="newsreader-latin-400-normal.woff2" crossorigin>
+<link rel="stylesheet" href="pb.css?v=8">
+<link rel="stylesheet" href="home.css?v=6">
+<style>
+.pg{padding:9rem 0 5rem;background:var(--soot)}
+.pg h1{font-family:var(--display);font-weight:900;font-size:clamp(3.2rem,9vw,7rem);line-height:.92;text-transform:uppercase;margin:0 0 1rem}
+.pg .lede{color:var(--ash);margin-bottom:2rem;max-width:36rem}
+.tour{max-width:44rem}
+.t-bar{display:flex;gap:.4rem;margin:0 0 1.4rem}
+.t-bar button{flex:1;height:.5rem;border:0;padding:0;background:var(--line);cursor:pointer}
+.t-bar button.done{background:var(--blood)}
+.t-bar button.now{background:var(--ember)}
+.t-step{border:2px solid var(--line);background:var(--coal);padding:clamp(1.4rem,4vw,2.4rem)}
+.t-step[hidden]{display:none}
+.t-k{font-family:var(--display);font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ash);font-size:1.05rem;margin:0 0 .4rem}
+.t-step h2{font-family:var(--display);font-weight:900;font-size:clamp(2.2rem,6vw,3.6rem);line-height:.95;text-transform:uppercase;margin:0 0 1rem}
+.t-step p{margin:0 0 1rem;font-size:1.2rem;line-height:1.6}
+.t-step ul{margin:0 0 1rem;padding-left:1.2rem;font-size:1.15rem;line-height:1.6}
+.t-step a:not(.btn){color:var(--ember)}
+.t-act{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.4rem}
+.t-nav{display:flex;justify-content:space-between;gap:.6rem;margin-top:1.2rem}
+.t-nav button{cursor:pointer;font:inherit}
+.t-nav button[hidden]{display:none}
+.t-nav .btn{font-family:var(--display)}
+.tour:not(.js) .t-bar,.tour:not(.js) .t-nav{display:none}
+.tour:not(.js) .t-step{margin-bottom:1rem}
+</style>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav id="nav" aria-label="Main">
+  <a href="index.html" class="nav-brand">Phantom Bloodline</a>
+  <ul class="nav-links">
+    <li><a href="index.html#games">Games</a></li>
+    <li><a href="index.html#creators">Creators</a></li>
+    <li><a href="index.html#news">News</a></li>
+    <li><a href="index.html#vip">P‑B VIP</a></li>
+    <li><a href="index.html#rules">Rules</a></li>
+    <li class="nav-more-wrap">
+      <button type="button" class="nav-more-trigger" aria-haspopup="true">More</button>
+      <div class="mega-menu">
+        <a href="index.html#ranks">Team</a>
+        <a href="index.html#staff">Staff</a>
+        <a href="streamers.html">Streamers</a><a href="welcome.html">Welcome tour</a>
+        <a href="roster.html">Roster</a>
+        <a href="former-members.html">Alumni</a>
+        <a href="news.html">Announcements</a>
+        <a href="faq.html">FAQ</a>
+        <a href="status.html">Bot status</a>
+        <a href="stats.html">Stats</a>
+        <a href="blacklist.html">Blacklist</a>
+        <a href="appeal.html">Appeal</a>
+      </div>
+    </li>
+    <li><a href="apply.html" class="cta ghost">Join P-B VIP</a></li>
+    <li><a href="https://discord.gg/Pn7WB4ktjn" target="_blank" rel="noopener" class="cta">Join the Discord</a></li>
+  </ul>
+  <button class="nav-hamburger" id="hamburger" onclick="toggleMobileMenu()" aria-label="Menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html#games" onclick="closeMobileMenu()">Games</a>
+  <a href="index.html#creators" onclick="closeMobileMenu()">Creators</a>
+  <a href="index.html#news" onclick="closeMobileMenu()">News</a>
+  <a href="index.html#vip" onclick="closeMobileMenu()">P‑B VIP</a>
+  <a href="index.html#rules" onclick="closeMobileMenu()">Rules</a>
+  <a href="streamers.html" class="sub">Streamers</a><a href="welcome.html" class="sub">Welcome tour</a>
+  <a href="faq.html" class="sub">FAQ</a>
+  <a href="roster.html" class="sub">Roster</a>
+  <a href="news.html" class="sub">Announcements</a>
+  <a href="former-members.html" class="sub">Alumni</a>
+  <a href="blacklist.html" class="sub">Blacklist &amp; appeal</a>
+  <a href="apply.html" class="cta" style="background:transparent;border:2px solid var(--line)">Join P-B VIP</a>
+  <a href="https://discord.gg/Pn7WB4ktjn" target="_blank" rel="noopener" class="cta" style="margin-top:.6rem">Join the Discord</a>
+</div>
+
+<main class="pg" id="main">
+<div class="wrapper">
+  <h1>Welcome</h1>
+  <p class="lede">A two-minute tour for new members. Six quick steps.</p>
+  <div class="tour" id="tour">
+    <div class="t-bar" id="t-bar" role="tablist" aria-label="Tour progress"></div>
+    <section class="t-step" id="step1" aria-labelledby="h1">
+      <p class="t-k">Step 1 of 6</p>
+      <h2 id="h1">Join the Discord</h2>
+      <p>Press <b>Join the Discord</b>. It is free and opens in Discord. Accept the invite and you are in.</p>
+      <div class="t-act"><a class="btn btn-solid" href="https://discord.gg/Pn7WB4ktjn" target="_blank" rel="noopener">Join the Discord</a></div>
+    </section>
+    <section class="t-step" id="step2" aria-labelledby="h2" hidden>
+      <p class="t-k">Step 2 of 6</p>
+      <h2 id="h2">Verify and read the rules</h2>
+      <p>Follow the welcome message to verify yourself, then read the community rules. The short version: be respectful, keep it clean, no spam, and listen to staff.</p>
+      <div class="t-act"><a class="btn btn-line" href="index.html#rules">Read the rules</a></div>
+    </section>
+    <section class="t-step" id="step3" aria-labelledby="h3" hidden>
+      <p class="t-k">Step 3 of 6</p>
+      <h2 id="h3">Pick your games</h2>
+      <p>Tap the buttons in <b>#custom-roles</b> to choose the games you play. You get pinged when someone needs players for them.</p>
+      
+    </section>
+    <section class="t-step" id="step4" aria-labelledby="h4" hidden>
+      <p class="t-k">Step 4 of 6</p>
+      <h2 id="h4">Find a squad</h2>
+      <p>Press the 🎯 button in <b>#looking-for-group</b> to post a request, or join one that is already open. Requests expire on their own, so the list stays fresh.</p>
+      
+    </section>
+    <section class="t-step" id="step5" aria-labelledby="h5" hidden>
+      <p class="t-k">Step 5 of 6</p>
+      <h2 id="h5">Stream or make videos?</h2>
+      <p>Press <b>Streamer Sign-up</b> in Discord, then add your channels with <b>/stream-link</b>. You appear on the Streamers page and get go-live alerts.</p>
+      <div class="t-act"><a class="btn btn-line" href="streamers.html">See our streamers</a></div>
+    </section>
+    <section class="t-step" id="step6" aria-labelledby="h6" hidden>
+      <p class="t-k">Step 6 of 6</p>
+      <h2 id="h6">Want more? P-B VIP</h2>
+      <p>P-B VIP is the optional group for people 18 and over who want to play together long-term. Apply on this site and a promoter replies on Discord.</p>
+      <div class="t-act"><a class="btn btn-solid" href="apply.html">Apply for P-B VIP</a><a class="btn btn-line" href="https://discord.gg/Pn7WB4ktjn" target="_blank" rel="noopener">Join the Discord</a></div>
+    </section>
+    <div class="t-nav"><button type="button" class="btn btn-line" id="t-back" hidden>Back</button><button type="button" class="btn btn-solid" id="t-next">Next</button></div>
+  </div>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrapper">
+    <div class="foot-grid">
+      <div>
+        <div class="name">Phantom Bloodline</div>
+        <p>Born of blood, veins and shadows. A community for players and streamers.</p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="index.html#games">Games</a><a href="index.html#creators">Creators</a><a href="index.html#news">News</a><a href="index.html#vip">P‑B VIP</a><a href="index.html#rules">Rules</a><a href="index.html#ranks">Team</a><a href="index.html#staff">Staff</a>
+        <a href="streamers.html">Streamers</a><a href="welcome.html">Welcome tour</a><a href="roster.html">Roster</a><a href="former-members.html">Alumni</a><a href="faq.html">FAQ</a><a href="status.html">Bot status</a><a href="blacklist.html">Blacklist</a><a href="appeal.html">Appeal</a>
+      </nav>
+    </div>
+    <div class="foot-copy"><span>© 2026 Phantom Bloodline. All rights reserved.</span><span>Founded 2024</span></div>
+  </div>
+</footer>
+
+<div id="cookie-banner" role="dialog" aria-label="Cookie notice">
+  <p class="cookie-text">We use cookies to improve your experience. By continuing, you agree to our use of cookies. <a href="#">Learn more</a></p>
+  <div class="cookie-btns">
+    <button class="cookie-btn cookie-accept" onclick="acceptCookies()">Accept</button>
+    <button class="cookie-btn" onclick="declineCookies()">Decline</button>
+  </div>
+</div>
+<button class="to-top" id="to-top" aria-label="Back to top" onclick="window.scrollTo({top:0})">↑</button>
+
+<script>
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id => document.getElementById(id);
+const getJSON = u => fetch(u.startsWith('data/') ? u + (u.includes('?') ? '&' : '?') + 't=' + Math.floor(Date.now() / 60000) : u).then(r => r.ok ? r.json() : Promise.reject());
+function toggleMobileMenu() { const o = $('mobile-menu').classList.toggle('open'); $('hamburger').classList.toggle('open', o); $('hamburger').setAttribute('aria-expanded', o); }
+function closeMobileMenu() { $('mobile-menu').classList.remove('open'); $('hamburger').classList.remove('open'); $('hamburger').setAttribute('aria-expanded', 'false'); }
+function acceptCookies() { try { localStorage.setItem('pb-cookie-pref', 'accepted'); } catch {} $('cookie-banner').classList.remove('show'); }
+function declineCookies() { try { localStorage.setItem('pb-cookie-pref', 'declined'); } catch {} $('cookie-banner').classList.remove('show'); }
+try { if (!localStorage.getItem('pb-cookie-pref')) setTimeout(() => { const c = $('cookie-banner'); if (c) c.classList.add('show'); }, 2500); } catch {}
+addEventListener('scroll', () => $('to-top').classList.toggle('show', scrollY > 900), { passive: true });
+
+(function () {
+  const root = $('tour'), steps = [...root.querySelectorAll('.t-step')], bar = $('t-bar'), back = $('t-back'), next = $('t-next');
+  root.classList.add('js');
+  let cur = 0;
+  steps.forEach((s, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Step ' + (i + 1)); b.onclick = () => go(i); bar.appendChild(b); });
+  function go(i) {
+    cur = Math.max(0, Math.min(steps.length - 1, i));
+    steps.forEach((s, k) => s.hidden = k !== cur);
+    [...bar.children].forEach((b, k) => { b.className = k < cur ? 'done' : k === cur ? 'now' : ''; });
+    back.hidden = cur === 0; next.hidden = cur === steps.length - 1;
+    try { history.replaceState(null, '', '#' + (cur + 1)); } catch {}
+  }
+  back.onclick = () => go(cur - 1); next.onclick = () => go(cur + 1);
+  addEventListener('keydown', e => { if (e.target.closest('input,textarea,select')) return; if (e.key === 'ArrowRight') go(cur + 1); if (e.key === 'ArrowLeft') go(cur - 1); });
+  const h = parseInt(location.hash.slice(1), 10); go(h >= 1 && h <= steps.length ? h - 1 : 0);
+})();
+</script>
+<script src="pb-ui.js?v=1"></script>
+</body>
+</html>

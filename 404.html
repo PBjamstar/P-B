@@ -3,6 +3,8 @@
 <head>
 <base href="https://pbjamstar.github.io/P-B/">
 <meta charset="UTF-8">
+<script>try{if(localStorage.getItem("pb-theme")==="light")document.documentElement.setAttribute("data-theme","light");var l=localStorage.getItem("pb-lang");if(l)document.documentElement.setAttribute("lang",l)}catch(e){}</script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Page not found | Phantom Bloodline</title>
 <meta name="description" content="That page does not exist.">
@@ -14,7 +16,7 @@
 
 <link rel="preload" as="font" type="font/woff2" href="big-shoulders-display-latin-900-normal.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="newsreader-latin-400-normal.woff2" crossorigin>
-<link rel="stylesheet" href="pb.css?v=7">
+<link rel="stylesheet" href="pb.css?v=8">
 <link rel="stylesheet" href="home.css?v=6">
 <style>
 .pg{padding:9rem 0 5rem;background:var(--soot)}
@@ -58,7 +60,7 @@
       <div class="mega-menu">
         <a href="index.html#ranks">Team</a>
         <a href="index.html#staff">Staff</a>
-        <a href="streamers.html">Streamers</a>
+        <a href="streamers.html">Streamers</a><a href="welcome.html">Welcome tour</a>
         <a href="roster.html">Roster</a>
         <a href="former-members.html">Alumni</a>
         <a href="news.html">Announcements</a>
@@ -82,7 +84,7 @@
   <a href="index.html#news" onclick="closeMobileMenu()">News</a>
   <a href="index.html#vip" onclick="closeMobileMenu()">P‑B VIP</a>
   <a href="index.html#rules" onclick="closeMobileMenu()">Rules</a>
-  <a href="streamers.html" class="sub">Streamers</a>
+  <a href="streamers.html" class="sub">Streamers</a><a href="welcome.html" class="sub">Welcome tour</a>
   <a href="faq.html" class="sub">FAQ</a>
   <a href="roster.html" class="sub">Roster</a>
   <a href="news.html" class="sub">Announcements</a>
@@ -113,7 +115,7 @@
       </div>
       <nav aria-label="Footer">
         <a href="index.html#games">Games</a><a href="index.html#creators">Creators</a><a href="index.html#news">News</a><a href="index.html#vip">P‑B VIP</a><a href="index.html#rules">Rules</a><a href="index.html#ranks">Team</a><a href="index.html#staff">Staff</a>
-        <a href="streamers.html">Streamers</a><a href="roster.html">Roster</a><a href="former-members.html">Alumni</a><a href="faq.html">FAQ</a><a href="status.html">Bot status</a><a href="blacklist.html">Blacklist</a><a href="appeal.html">Appeal</a>
+        <a href="streamers.html">Streamers</a><a href="welcome.html">Welcome tour</a><a href="roster.html">Roster</a><a href="former-members.html">Alumni</a><a href="faq.html">FAQ</a><a href="status.html">Bot status</a><a href="blacklist.html">Blacklist</a><a href="appeal.html">Appeal</a>
       </nav>
     </div>
     <div class="foot-copy"><span>© 2026 Phantom Bloodline. All rights reserved.</span><span>Founded 2024</span></div>
@@ -141,5 +143,6 @@ try { if (!localStorage.getItem('pb-cookie-pref')) setTimeout(() => { const c = 
 addEventListener('scroll', () => $('to-top').classList.toggle('show', scrollY > 900), { passive: true });
 
 </script>
+<script src="pb-ui.js?v=1"></script>
 </body>
 </html>
