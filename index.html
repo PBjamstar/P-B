@@ -20,10 +20,13 @@
 <meta name="twitter:description" content="A community for players and streamers. Find a squad, share your streams, join P-B VIP.">
 <meta name="twitter:image" content="https://pbjamstar.github.io/P-B/og-image.jpg">
 <meta name="theme-color" content="#8a0000">
-<link rel="icon" type="image/png" href="logo.png">
+<link rel="icon" type="image/png" href="logo-256.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+
 <link rel="preload" as="font" type="font/woff2" href="big-shoulders-display-latin-900-normal.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="newsreader-latin-400-normal.woff2" crossorigin>
-<link rel="stylesheet" href="pb.css?v=6">
+<link rel="stylesheet" href="pb.css?v=7">
 <link rel="stylesheet" href="home.css?v=6">
 <style>
 .streamer-strip{margin-top:3rem;padding-top:1.6rem;border-top:2px solid #1c1412}
@@ -33,8 +36,10 @@
 .streamer-chip img{width:30px;height:30px;border-radius:50%;object-fit:cover;background:#cfc3ac}
 .streamer-chip span{line-height:1}
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Phantom Bloodline","url":"https://pbjamstar.github.io/P-B/","logo":"https://pbjamstar.github.io/P-B/icon-512.png","sameAs":["https://discord.gg/Pn7WB4ktjn"]}</script>
 </head>
 <body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
 
 <nav id="nav" aria-label="Main">
   <a href="index.html" class="nav-brand">Phantom Bloodline</a>
@@ -83,13 +88,13 @@
   <a href="https://discord.gg/Pn7WB4ktjn" target="_blank" rel="noopener" class="cta" style="margin-top:.6rem">Join the Discord</a>
 </div>
 
-<main>
+<main id="main">
 
 <header class="hero">
   <div class="wrapper">
     <p class="hero-live" id="hero-live" hidden><i></i><span><b id="hero-member-count">—</b> online in the Discord right now</span></p>
     <h1 class="wordmark" aria-label="Phantom Bloodline">
-      <span class="l1">Phantom<img src="logo.png" alt="" width="400" height="400"></span>
+      <span class="l1">Phantom<img src="logo-256.png" alt="" width="400" height="400" fetchpriority="high" decoding="async"></span>
       <span class="l2">Bloodline</span>
     </h1>
     <div class="hero-foot">
@@ -122,7 +127,7 @@
       <a class="btn btn-solid" href="https://discord.gg/Pn7WB4ktjn" target="_blank" rel="noopener">Join the Discord</a>
     </div>
     <figure class="dc" aria-label="Example of a looking-for-group request in Discord">
-      <div class="dc-head"><img src="logo.png" alt="" width="40" height="40"><b>Phantom Bloodline bot</b><span class="dc-app">APP</span><time>Today at 20:12</time></div>
+      <div class="dc-head"><img src="logo-256.png" loading="lazy" alt="" width="40" height="40"><b>Phantom Bloodline bot</b><span class="dc-app">APP</span><time>Today at 20:12</time></div>
       <div class="dc-embed">
         <div class="dc-title">🎯  Valorant — looking for group</div>
         <p class="dc-note">Ranked, mics on. Chill, but we want the win.</p>

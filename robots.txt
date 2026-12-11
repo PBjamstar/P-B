@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pbjamstar.github.io/P-B/sitemap.xml

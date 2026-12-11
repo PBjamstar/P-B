@@ -138,3 +138,8 @@ table th { font-family: var(--display); font-weight: 800; letter-spacing: 0.05em
 .mobile-apply { background: var(--blood); border-radius: 0; font-family: var(--display); font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; } }
+
+.skip-link { position: absolute; left: .75rem; top: -4rem; z-index: 1000; background: var(--blood-hot); color: #fff; padding: .7rem 1rem; font-family: var(--display); font-weight: 800; letter-spacing: .05em; text-transform: uppercase; text-decoration: none; }
+.skip-link:focus { top: .75rem; }
+html { -webkit-text-size-adjust: 100%; }
+@media (max-width: 700px) { .mobile-menu a { min-height: 44px; display: flex; align-items: center; } }
