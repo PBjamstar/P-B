@@ -73,7 +73,7 @@
       <div class="mega-menu">
         <a href="#ranks">Team</a>
         <a href="#staff">Staff</a>
-        <a href="streamers.html">Streamers</a><a href="welcome.html">Welcome tour</a>
+        <a href="streamers.html">Streamers</a><a href="events.html">Events</a><a href="welcome.html">Welcome tour</a>
         <a href="roster.html">Roster</a>
         <a href="former-members.html">Alumni</a>
         <a href="news.html">Announcements</a>
@@ -97,7 +97,7 @@
   <a href="#news" onclick="closeMobileMenu()">News</a>
   <a href="#vip" onclick="closeMobileMenu()">P‑B VIP</a>
   <a href="#rules" onclick="closeMobileMenu()">Rules</a>
-  <a href="streamers.html" class="sub">Streamers</a><a href="welcome.html" class="sub">Welcome tour</a>
+  <a href="streamers.html" class="sub">Streamers</a><a href="events.html" class="sub">Events</a><a href="welcome.html" class="sub">Welcome tour</a>
   <a href="faq.html" class="sub">FAQ</a>
   <a href="roster.html" class="sub">Roster</a>
   <a href="news.html" class="sub">Announcements</a>
@@ -134,7 +134,7 @@
       <div class="now-cell"><div class="now-n" id="now-lfg">–</div><div class="now-l">Open lobbies</div><p class="now-d" id="now-lfg-d"></p></div>
       <div class="now-cell"><div class="now-n" id="now-live">–</div><div class="now-l">Streaming</div><p class="now-d" id="now-live-d"></p></div>
     </div>
-    <div class="now-foot"><span id="now-age">Right now in the Discord</span><a href="https://discord.gg/Pn7WB4ktjn" target="_blank" rel="noopener">Join in</a></div>
+    <div class="now-foot"><span id="now-age">Right now in the Discord</span><a id="now-next" href="events.html" hidden></a><a href="https://discord.gg/Pn7WB4ktjn" target="_blank" rel="noopener">Join in</a></div>
   </div>
 </section>
 
@@ -325,7 +325,7 @@
       </div>
       <nav aria-label="Footer">
         <a href="#games">Games</a><a href="#creators">Creators</a><a href="#news">News</a><a href="#vip">P‑B VIP</a><a href="#rules">Rules</a><a href="#ranks">Team</a><a href="#staff">Staff</a>
-        <a href="streamers.html">Streamers</a><a href="welcome.html">Welcome tour</a><a href="roster.html">Roster</a><a href="former-members.html">Alumni</a><a href="faq.html">FAQ</a><a href="status.html">Bot status</a><a href="blacklist.html">Blacklist</a><a href="appeal.html">Appeal</a>
+        <a href="streamers.html">Streamers</a><a href="events.html">Events</a><a href="welcome.html">Welcome tour</a><a href="roster.html">Roster</a><a href="former-members.html">Alumni</a><a href="faq.html">FAQ</a><a href="status.html">Bot status</a><a href="blacklist.html">Blacklist</a><a href="appeal.html">Appeal</a>
       </nav>
     </div>
     <div class="foot-copy"><span>© 2026 Phantom Bloodline. All rights reserved.</span><span>Founded 2024</span></div>
@@ -374,6 +374,8 @@ addEventListener('scroll', () => $('to-top').classList.toggle('show', scrollY > 
     set('now-live', liveNames.length, liveNames.length > 0);
     $('now-live-d').innerHTML = liveNames.length ? liveNames.slice(0, 3).map(p => `<a href="${esc(links[p.id].live.url)}" target="_blank" rel="noopener">${esc(p.name)}</a>`).join('<br>') : '<a href="streamers.html">See our streamers</a>';
     $('now-age').textContent = 'Updated ' + ago(w.updatedAt);
+    const nx = (w.events || []).filter(e => e.start && (e.end || e.start + 36e5) > Date.now()).sort((a, b) => a.start - b.start)[0], nl = $('now-next');
+    if (nx) { let when; try { when = new Intl.DateTimeFormat((function () { try { return localStorage.getItem('pb-lang') || 'en'; } catch (e) { return 'en'; } })(), { weekday: 'short', hour: '2-digit', minute: '2-digit' }).format(new Date(nx.start)); } catch (e) { when = ''; } nl.textContent = (nx.start <= Date.now() ? 'On now: ' : 'Next event: ') + nx.name + (when ? ' · ' + when : ''); nl.hidden = false; } else nl.hidden = true;
     $('now-band').hidden = false;
   }
   function load() {
