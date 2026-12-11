@@ -263,7 +263,7 @@ async function main() {
   try {
     const streamerRole = guildRoles.find(r => !r.managed && plainName(r.name) === 'streamer');
     const streamers = streamerRole ? allMembers.filter(m => !m.user.bot && m.roles.includes(streamerRole.id)).map(m => ({
-      name: m.nick || m.user.global_name || m.user.username, avatar: avatarUrl(m)
+      id: m.user.id, name: m.nick || m.user.global_name || m.user.username, avatar: avatarUrl(m)
     })).sort((a, b) => a.name.localeCompare(b.name)) : [];
     fs.writeFileSync('data/streamers.json', JSON.stringify(streamers, null, 2));
     console.log(`✅ Streamers saved: ${streamers.length}`);
