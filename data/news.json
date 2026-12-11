@@ -1,5 +1,19 @@
 [
   {
+    "title": "@everyone",
+    "body": "@everyone",
+    "date": "2026-12-10T21:07:17.875000+00:00",
+    "tag": "Update",
+    "color": null
+  },
+  {
+    "title": "📢 Big changes at Phantom Bloodline",
+    "body": "Phantom Bloodline is now a home for players of **many games** and for **streamers**. Everyone is welcome, and you don't have to apply for anything to join in.\n\n## 🎮 Find people to play with\n• Pick your games in #custom-roles and you get pinged when someone needs players\n• Press the 🎯 button in #looking-for-group (or use `/lfg`) to post a request for any game\n• Chat with people from around the world in the Global channels\n\n## 🎥 Streamers\n• Press **Streamer Sign-up** in the application channel to get the Streamer role\n• Link your channels with `/stream-link set` and your go-live shows up in #live-now (Twitch is automatic, other platforms use `/go-live`)\n• Read #streamer-guide for how it works, and share your best moments in the creator channels\n\n## 🩸 P-B VIP\nThe old crew is now **P-B VIP**: an optional, members-only group for adults (18+) who want to play together long-term. Press **Join** in the application channel or apply on the website. There is no trial period any more.\n\n## 🛠️ Around the server\n• New layout with a GAME HUB, events and polls, and a team area for staff\n• #new-vips welcomes every new P-B VIP\n• #command-reference lists every bot command\n• Staff applications are open: press **Staff Application** if you'd like to help run the community\n\n## 🌐 The website\nhttps://pbjamstar.github.io/P-B/ has a new look, a live team list, community stats and safer apply and appeal forms.\n\nThank you to everyone who has been part of this since the FiveM days. Questions? Open a ticket in the support channel. 🩸",
+    "date": "2026-12-10T21:06:41.225000+00:00",
+    "tag": "Announced by jamstar09",
+    "color": 15158332
+  },
+  {
     "title": "👋  Welcome to Phantom Bloodline!",
     "body": "We've grown from a single-game crew into a **community for gamers and streamers**, and everyone's welcome.\n\n**What's here**\n🎮 **Game Hub**: find people to play with, chat about any game, join game nights\n🎥 **Creators**: live stream alerts, showcase your channel, share clips, find collabs\n🔊 **Voice Lounge**: hang out, game together or watch a stream\n🎟️ **Support**: need help or have a question? Open a ticket in <#1393393305819287563>\n\n**Get started**\n1️⃣ Read <#1580510049711824966>\n2️⃣ Say hi in <#1580510055101501461>\n3️⃣ Pick your games and roles in <#1393345653408530684>\n4️⃣ Streamer or creator? Tell staff and we'll get you set up with the Creator role and live alerts\n\nGlad you're here. Let's make this a great place to play. 🩸",
     "date": "2026-12-10T09:13:56.740000+00:00",
