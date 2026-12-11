@@ -37,6 +37,23 @@
 .streamer-chip span{line-height:1}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Phantom Bloodline","url":"https://pbjamstar.github.io/P-B/","logo":"https://pbjamstar.github.io/P-B/icon-512.png","sameAs":["https://discord.gg/Pn7WB4ktjn"]}</script>
+<style>
+.now-band{background:var(--coal);border-bottom:1px solid var(--line)}
+.now-band[hidden]{display:none}
+.now-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.now-cell{padding:1.4rem 1.4rem 1.3rem 0;border-right:1px solid var(--line);min-width:0}
+.now-cell+.now-cell{padding-left:1.4rem}
+.now-cell:last-child{border-right:0}
+.now-n{font-family:var(--display);font-weight:900;font-size:clamp(2.6rem,5vw,3.8rem);line-height:.9;color:var(--bone)}
+.now-n.hot{color:var(--blood-hot)}
+.now-l{font-family:var(--display);font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:1.05rem;margin:.35rem 0 .2rem;color:var(--ash)}
+.now-d{margin:0;color:var(--ash);font-size:1rem;line-height:1.4;overflow-wrap:anywhere}
+.now-d b{color:var(--bone);font-weight:600}
+.now-d a{color:var(--bone)}
+.now-foot{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:.7rem 0 1rem;border-top:1px solid var(--line);color:var(--ash);font-size:.95rem}
+.now-foot a{color:var(--ember)}
+@media (max-width:820px){.now-grid{grid-template-columns:1fr 1fr}.now-cell,.now-cell+.now-cell{padding:1.1rem .8rem 1.1rem 0;border-right:0;border-bottom:1px solid var(--line)}.now-cell:nth-child(even){padding-left:.8rem;border-left:1px solid var(--line)}}
+</style>
 </head>
 <body id="top">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -106,6 +123,18 @@
     </div>
   </div>
 </header>
+
+<section class="now-band" id="now-band" aria-label="Right now in the Discord" hidden>
+  <div class="wrapper">
+    <div class="now-grid">
+      <div class="now-cell"><div class="now-n" id="now-online">–</div><div class="now-l">Online</div><p class="now-d" id="now-online-d"></p></div>
+      <div class="now-cell"><div class="now-n" id="now-voice">–</div><div class="now-l">In voice</div><p class="now-d" id="now-voice-d"></p></div>
+      <div class="now-cell"><div class="now-n" id="now-lfg">–</div><div class="now-l">Open lobbies</div><p class="now-d" id="now-lfg-d"></p></div>
+      <div class="now-cell"><div class="now-n" id="now-live">–</div><div class="now-l">Streaming</div><p class="now-d" id="now-live-d"></p></div>
+    </div>
+    <div class="now-foot"><span id="now-age">Right now in the Discord</span><a href="https://discord.gg/Pn7WB4ktjn" target="_blank" rel="noopener">Join in</a></div>
+  </div>
+</section>
 
 <div class="ticker" aria-label="Games we play">
   <div class="ticker-track">
@@ -321,6 +350,38 @@ function acceptCookies() { try { localStorage.setItem('pb-cookie-pref', 'accepte
 function declineCookies() { try { localStorage.setItem('pb-cookie-pref', 'declined'); } catch {} $('cookie-banner').classList.remove('show'); }
 try { if (!localStorage.getItem('pb-cookie-pref')) setTimeout(() => { const c = $('cookie-banner'); if (c) c.classList.add('show'); }, 2500); } catch {}
 addEventListener('scroll', () => $('to-top').classList.toggle('show', scrollY > 900), { passive: true });
+
+
+// "Right now" panel (published by the bot every few minutes; hidden if there is no data)
+(function () {
+  const WEEK = 7 * 864e5;
+  function ago(iso) { const m = Math.round((Date.now() - new Date(iso)) / 60000); return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : Math.round(m / 60) + ' h ago'; }
+  function paint(w, people, links) {
+    if (!w || !w.updatedAt || Date.now() - new Date(w.updatedAt) > WEEK) return;
+    const set = (id, v, hot) => { const e = $(id); e.textContent = v; if (hot !== undefined) e.classList.toggle('hot', hot); };
+    set('now-online', Number(w.online || 0).toLocaleString());
+    $('now-online-d').textContent = w.members ? 'of ' + Number(w.members).toLocaleString() + ' members' : '';
+    const v = w.voice || { people: 0, channels: [] };
+    set('now-voice', v.people, v.people > 0);
+    $('now-voice-d').innerHTML = v.channels.length ? v.channels.slice(0, 3).map(c => `<b>${esc(c.name)}</b> ${c.count}`).join('<br>') : 'Quiet for now';
+    const l = (w.lfg || []).filter(p => !p.expiresAt || p.expiresAt > Date.now());
+    set('now-lfg', l.length, l.length > 0);
+    $('now-lfg-d').innerHTML = l.length ? l.slice(0, 3).map(p => `<b>${esc(p.game)}</b> ${p.players}/${p.max}${p.when ? ' · ' + esc(p.when) : ''}`).join('<br>') : 'Be the first to post one';
+    const liveNames = (people || []).filter(p => links[p.id] && links[p.id].live && /^https:/.test(links[p.id].live.url || ''));
+    set('now-live', liveNames.length, liveNames.length > 0);
+    $('now-live-d').innerHTML = liveNames.length ? liveNames.slice(0, 3).map(p => `<a href="${esc(links[p.id].live.url)}" target="_blank" rel="noopener">${esc(p.name)}</a>`).join('<br>') : '<a href="streamers.html">See our streamers</a>';
+    $('now-age').textContent = 'Updated ' + ago(w.updatedAt);
+    $('now-band').hidden = false;
+  }
+  function load() {
+    Promise.all([
+      getJSON('data/live-widget.json').catch(() => null),
+      getJSON('data/streamers.json').catch(() => []),
+      getJSON('data/streamer-links.json').then(d => (d && d.streamers) || {}).catch(() => ({}))
+    ]).then(([w, people, links]) => paint(w, people, links));
+  }
+  load(); setInterval(load, 60000);
+})();
 
 // Discord counts
 getJSON('data/stats.json').then(d => {
