@@ -274,9 +274,10 @@ async function main() {
       const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
       fs.mkdirSync('s', { recursive: true });
       const keep = new Set();
-      for (const s of streamers) {
+      for (let s of streamers) {
         if (!/^\d{5,25}$/.test(String(s.id))) continue;
         const okAvatar = /^https:\/\/cdn\.discordapp\.com\//.test(s.avatar || '');
+        if (okAvatar) s = { ...s, avatar: s.avatar.replace(/size=\d+/, 'size=256') };   // the roster uses tiny avatars; a profile page and share preview need a sharper one
         const image = okAvatar ? s.avatar : 'https://pbjamstar.github.io/P-B/og-image.jpg';
         const avatarTag = okAvatar ? `<img src="${esc(s.avatar)}" alt="" width="144" height="144">` : '<div class="ph">🎥</div>';
         const page = tpl.split('{{NAME}}').join(esc(s.name)).split('{{ID}}').join(String(s.id)).split('{{IMAGE}}').join(esc(image)).split('{{AVATAR_TAG}}').join(avatarTag);
