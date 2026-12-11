@@ -109,6 +109,15 @@ body::after { content:''; position:fixed; inset:0; background-image:url("data:im
 @media(max-width:900px) { #nav,#nav.solid { padding:1rem 1.5rem; } .nav-links { display:none; } .nav-hamburger { display:flex; } }
 </style>
 <<style>
+.faq-tools { max-width: 760px; display: flex; gap: .6rem; flex-wrap: wrap; margin: 0 0 1.2rem; }
+.faq-search { flex: 1 1 14rem; min-width: 0; background: var(--coal); color: var(--white); border: 2px solid rgba(255,255,255,.18); padding: .8rem 1rem; font: inherit; font-size: 1.05rem; }
+.faq-search:focus { outline: none; border-color: var(--blood-bright); }
+.faq-toggle { background: none; color: var(--bone); border: 2px solid rgba(255,255,255,.18); padding: .8rem 1.1rem; font: inherit; cursor: pointer; }
+.faq-toggle:hover, .faq-toggle:focus-visible { border-color: var(--bone); outline: none; }
+.faq-count { width: 100%; margin: 0; color: var(--pale); font-size: .95rem; min-height: 1.3em; }
+.faq-none { max-width: 760px; padding: 1.4rem 1.6rem; border: 2px dashed rgba(255,255,255,.2); color: var(--bone); line-height: 1.7; }
+.faq-none a { color: var(--gold); }
+.faq-item mark { background: rgba(192,57,43,.45); color: inherit; padding: 0 .1em; }
 .faq-list { max-width: 760px; }
 .faq-item { border-left: 3px solid var(--blood); background: rgba(122,0,0,0.04); margin-bottom: 2px; }
 .faq-item[open] { background: rgba(122,0,0,0.08); }
@@ -179,6 +188,12 @@ body::after { content:''; position:fixed; inset:0; background-image:url("data:im
 </div>
 
 <div class="wrap">
+  <div class="faq-tools" role="search">
+    <input class="faq-search" id="faq-q" type="search" placeholder="Search the questions, e.g. streamer, appeal, rules" aria-label="Search the questions" autocomplete="off">
+    <button class="faq-toggle" id="faq-toggle" type="button">Open all</button>
+    <p class="faq-count" id="faq-count" aria-live="polite"></p>
+  </div>
+  <div class="faq-none" id="faq-none" hidden>No question matches that. Ask in the <a href="https://discord.gg/Pn7WB4ktjn" target="_blank" rel="noopener">Discord</a> and the team will help.</div>
   <div class="faq-list">
     <details class="faq-item"><summary>How do I join Phantom Bloodline?</summary><div class="faq-a">Join our <a href="https://discord.gg/Pn7WB4ktjn" target="_blank" rel="noopener">Discord</a> &mdash; everyone is welcome and you do not need to apply. If you want to join <strong>P-B VIP</strong>, our members-only group, press the Join button in the Application channel on Discord or fill in the <a href="apply.html">application</a> on this site. A promoter reads every application and replies on Discord, so keep your DMs open.</div></details>
     <details class="faq-item"><summary>What is P-B VIP?</summary><div class="faq-a">P-B VIP is the members-only group for people who want to play together long-term. You get access to the VIP section of the Discord, with its own chat, voice rooms and events. It is for adults (18+), and you apply once and a promoter reviews it. The rest of the community is open to everyone.</div></details>
@@ -194,6 +209,34 @@ body::after { content:''; position:fixed; inset:0; background-image:url("data:im
     <details class="faq-item"><summary>I used to be in the group. Where did I go?</summary><div class="faq-a">Past P-B VIP members are kept on the <a href="former-members.html">Alumni</a> page.</div></details>
   </div>
 </div>
+<script>
+(function () {
+  const items = [...document.querySelectorAll('.faq-item')], q = document.getElementById('faq-q'), cnt = document.getElementById('faq-count'),
+        none = document.getElementById('faq-none'), tog = document.getElementById('faq-toggle');
+  items.forEach((it, i) => { if (!it.id) it.id = 'q' + (i + 1); it.dataset.text = it.textContent.toLowerCase(); });
+  function filter() {
+    const words = q.value.toLowerCase().split(/\s+/).filter(Boolean); let shown = 0;
+    items.forEach(it => {
+      const hit = words.every(w => it.dataset.text.includes(w));
+      it.hidden = !hit; if (hit) shown++;
+      if (words.length && hit) it.open = true; else if (!words.length) it.open = false;
+    });
+    none.hidden = shown > 0;
+    cnt.textContent = words.length ? shown + ' of ' + items.length + ' questions' : '';
+    tog.textContent = 'Open all';
+  }
+  q.addEventListener('input', filter);
+  tog.addEventListener('click', () => {
+    const open = tog.textContent === 'Open all';
+    items.filter(i => !i.hidden).forEach(i => i.open = open);
+    tog.textContent = open ? 'Close all' : 'Open all';
+  });
+  // links like faq.html#q4 open that question
+  function fromHash() { const el = location.hash && document.getElementById(location.hash.slice(1)); if (el && el.classList.contains('faq-item')) { el.open = true; el.scrollIntoView({ block: 'center' }); } }
+  fromHash(); addEventListener('hashchange', fromHash);
+  items.forEach(it => it.addEventListener('toggle', () => { if (it.open && !q.value) { try { history.replaceState(null, '', '#' + it.id); } catch {} } }));
+})();
+</script>
 <script>
 // Custom cursor
 const cur = document.getElementById('cursor');
