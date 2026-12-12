@@ -28,3 +28,6 @@ Submit a test application on the website. It should appear in #website-applicati
 ## Notes
 - The Worker only accepts requests from https://pbjamstar.github.io, rejects anyone under 18 on the application, ignores bots, allows one submission a minute per person, and stops text from pinging @everyone.
 - If you ever move the site to another address, add a variable `ALLOWED_ORIGIN` to the Worker with the new address.
+
+## Updating the Worker later (for example when the Suggestions page was added)
+Cloudflare → Workers & Pages → `pb-forms` → **Edit code** → delete everything → paste the whole of `pb-forms-worker.js` → **Deploy**. The secret and settings stay as they are.

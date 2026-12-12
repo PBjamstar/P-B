@@ -1,7 +1,7 @@
 /**
  * Phantom Bloodline — form relay (Cloudflare Worker)
  *
- * The website forms (join application and blacklist appeal) send their answers here. The Worker checks them,
+ * The website forms (join application, blacklist appeal and public suggestions) send their answers here. The Worker checks them,
  * builds the Discord message itself and posts it to the private webhook, so the webhook address is never in the
  * website's code. Set one secret on the Worker:  WEBHOOK_URL  (the Discord webhook for #website-applications).
  * Optional variable:  ALLOWED_ORIGIN  (default https://pbjamstar.github.io)
@@ -48,6 +48,17 @@ function buildAppeal(b) {
   } };
 }
 
+function buildSuggest(b) {
+  const idea = clean(str(b.idea, 800)), name = clean(str(b.name, 40));
+  if (idea.length < 10) return { error: 'Please write a little more.' };
+  return { body: {
+    username: 'PB Suggestion Bot', allowed_mentions: { parse: [] },
+    embeds: [{ color: 0x3498db, title: '💡 Website Suggestion', description: idea, timestamp: new Date().toISOString(), footer: { text: 'Phantom Bloodline | Website Suggestion' }, fields: [
+      { name: 'From', value: name || 'Anonymous', inline: true }
+    ] }]
+  } };
+}
+
 export default {
   async fetch(request, env) {
     const origin = env.ALLOWED_ORIGIN || 'https://pbjamstar.github.io';
@@ -69,7 +80,7 @@ export default {
     const key = new Request(`https://rate.limit/${encodeURIComponent(ip)}`);
     if (await caches.default.match(key)) return reply(429, { ok: false, error: 'Please wait a minute before sending another.' }, origin);
 
-    const built = b.type === 'apply' ? buildApply(b) : b.type === 'appeal' ? buildAppeal(b) : { error: 'Unknown form.' };
+    const built = b.type === 'apply' ? buildApply(b) : b.type === 'appeal' ? buildAppeal(b) : b.type === 'suggest' ? buildSuggest(b) : { error: 'Unknown form.' };
     if (built.error) return reply(400, { ok: false, error: built.error }, origin);
 
     const res = await fetch(env.WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(built.body) });
