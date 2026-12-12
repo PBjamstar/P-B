@@ -1,11 +1,16 @@
 {
-  "updatedAt": "2026-12-12T14:21:19.810Z",
+  "updatedAt": "2026-12-12T22:32:37.002Z",
   "streamers": {
     "232937263221178371": {
       "links": {
         "twitch": "https://www.twitch.tv/shaneytv"
       },
-      "live": null
+      "live": {
+        "platform": "twitch",
+        "url": "https://www.twitch.tv/shaneytv",
+        "title": "Rob Runnin' w/ @sheekey",
+        "game": "ROB RUN"
+      }
     }
   }
 }
