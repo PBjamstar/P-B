@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>try{if(localStorage.getItem("pb-theme")==="light")document.documentElement.setAttribute("data-theme","light");var l=localStorage.getItem("pb-lang");if(l)document.documentElement.setAttribute("lang",l)}catch(e){}</script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Software | Phantom Bloodline</title>
+<meta name="description" content="Jamstar PC Hub: a free Windows app to monitor, test and clip your games. Made by Jamstar.">
+<link rel="canonical" href="https://pbjamstar.github.io/P-B/software.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Phantom Bloodline">
+<meta property="og:title" content="Software | Phantom Bloodline">
+<meta property="og:description" content="A free Windows app to monitor, test and clip your games.">
+<meta property="og:url" content="https://pbjamstar.github.io/P-B/software.html">
+<meta property="og:image" content="https://pbjamstar.github.io/P-B/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Phantom Bloodline: games, creators and community">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Software | Phantom Bloodline">
+<meta name="twitter:description" content="A free Windows app to monitor, test and clip your games.">
+<meta name="twitter:image" content="https://pbjamstar.github.io/P-B/og-image.jpg">
+<meta name="theme-color" content="#8a0000">
+<link rel="icon" type="image/png" href="logo-256.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+
+<link rel="preload" as="font" type="font/woff2" href="big-shoulders-display-latin-900-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="newsreader-latin-400-normal.woff2" crossorigin>
+<link rel="stylesheet" href="pb.css?v=8">
+<link rel="stylesheet" href="home.css?v=6">
+<style>
+.pg{padding:9rem 0 5rem;background:var(--soot)}
+.pg h1{font-family:var(--display);font-weight:900;font-size:clamp(3.2rem,9vw,7rem);line-height:.92;text-transform:uppercase;margin:0 0 1rem}
+.pg h2{font-family:var(--display);font-weight:900;font-size:clamp(1.8rem,4vw,2.6rem);text-transform:uppercase;margin:3rem 0 1rem}
+.pg .lede{color:var(--ash);margin-bottom:2rem;max-width:38rem}
+.hero-sw{display:flex;gap:.9rem;flex-wrap:wrap;margin:1.6rem 0 .6rem}
+.facts{display:flex;gap:.6rem 1.4rem;flex-wrap:wrap;color:var(--ash);font-size:1.05rem;margin-bottom:2.4rem}
+.facts b{color:var(--bone)}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1rem;max-width:62rem}
+.fc{border:2px solid var(--line);background:var(--coal);padding:1.2rem 1.3rem}
+.fc h3{font-family:var(--display);font-weight:900;font-size:1.7rem;text-transform:uppercase;margin:0 0 .4rem}
+.fc p{margin:0;color:var(--ash);font-size:1.1rem;line-height:1.5}
+.by{margin-top:3rem;border-left:4px solid var(--blood-hot);padding-left:1rem;color:var(--ash);max-width:40rem;font-size:1.1rem}
+</style>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav id="nav" aria-label="Main">
+  <a href="index.html" class="nav-brand">Phantom Bloodline</a>
+  <ul class="nav-links">
+    <li><a href="index.html#games">Games</a></li>
+    <li><a href="index.html#creators">Creators</a></li>
+    <li><a href="index.html#news">News</a></li>
+    <li><a href="index.html#vip">P‑B VIP</a></li>
+    <li><a href="index.html#rules">Rules</a></li>
+    <li class="nav-more-wrap">
+      <button type="button" class="nav-more-trigger" aria-haspopup="true">More</button>
+      <div class="mega-menu">
+        <a href="index.html#ranks">Team</a>
+        <a href="index.html#staff">Staff</a>
+        <a href="streamers.html">Streamers</a><a href="events.html">Events</a><a href="suggest.html">Suggestions</a><a href="software.html">Software</a><a href="welcome.html">Welcome tour</a>
+        <a href="roster.html">Roster</a>
+        <a href="former-members.html">Alumni</a>
+        <a href="news.html">Announcements</a>
+        <a href="faq.html">FAQ</a>
+        <a href="status.html">Bot status</a>
+        <a href="stats.html">Stats</a>
+        <a href="blacklist.html">Blacklist</a>
+        <a href="appeal.html">Appeal</a>
+      </div>
+    </li>
+    <li><a href="apply.html" class="cta ghost">Join P-B VIP</a></li>
+    <li><a href="https://discord.gg/Pn7WB4ktjn" target="_blank" rel="noopener" class="cta">Join the Discord</a></li>
+  </ul>
+  <button class="nav-hamburger" id="hamburger" onclick="toggleMobileMenu()" aria-label="Menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html#games" onclick="closeMobileMenu()">Games</a>
+  <a href="index.html#creators" onclick="closeMobileMenu()">Creators</a>
+  <a href="index.html#news" onclick="closeMobileMenu()">News</a>
+  <a href="index.html#vip" onclick="closeMobileMenu()">P‑B VIP</a>
+  <a href="index.html#rules" onclick="closeMobileMenu()">Rules</a>
+  <a href="streamers.html" class="sub">Streamers</a><a href="events.html" class="sub">Events</a><a href="suggest.html" class="sub">Suggestions</a><a href="software.html" class="sub">Software</a><a href="welcome.html" class="sub">Welcome tour</a>
+  <a href="faq.html" class="sub">FAQ</a>
+  <a href="roster.html" class="sub">Roster</a>
+  <a href="news.html" class="sub">Announcements</a>
+  <a href="former-members.html" class="sub">Alumni</a>
+  <a href="blacklist.html" class="sub">Blacklist &amp; appeal</a>
+  <a href="apply.html" class="cta" style="background:transparent;border:2px solid var(--line)">Join P-B VIP</a>
+  <a href="https://discord.gg/Pn7WB4ktjn" target="_blank" rel="noopener" class="cta" style="margin-top:.6rem">Join the Discord</a>
+</div>
+
+<main class="pg" id="main">
+<div class="wrapper">
+  <h1>Jamstar PC Hub</h1>
+  <p class="lede">A free Windows app to monitor, test and clip your games. Built by Jamstar, who also built this website, the bot and the Discord.</p>
+  <div class="hero-sw">
+    <a class="btn btn-solid" href="https://pbjamstar.github.io/jamstar-pc-hub/" target="_blank" rel="noopener">Get Jamstar PC Hub</a>
+    <a class="btn btn-line" href="https://pbjamstar.github.io/jamstar-pc-hub/" target="_blank" rel="noopener">See screenshots and the demo</a>
+  </div>
+  <div class="facts"><span><b>Free</b>, no ads</span><span><b>No account</b>, no tracking</span><span>Windows 10 / 11, 64-bit</span><span>Updates itself in one click</span></div>
+  <div class="fgrid">
+    <div class="fc"><h3>Live monitoring</h3><p>CPU, GPU, RAM and temperatures in real time, with cooling and pump alerts, disk health and a health score.</p></div>
+    <div class="fc"><h3>Benchmarks and tests</h3><p>Quick and extended benchmarks with a shareable score, a RAM test, a network speed test and a ping monitor.</p></div>
+    <div class="fc"><h3>Game overlay</h3><p>FPS, ping and temperatures on top of your game, switched on and off with a hotkey.</p></div>
+    <div class="fc"><h3>Instant clips</h3><p>Press one key to save the last moments of your game from a rolling buffer that runs quietly in the background.</p></div>
+    <div class="fc"><h3>Built-in editor</h3><p>Trim fast, or edit properly with slow-mo, freeze frames, zoom, text, music and size presets for Discord and social.</p></div>
+    <div class="fc"><h3>Fix and tidy</h3><p>Clean temp files, see what slows your startup, check driver and BIOS age and Windows updates, and read error logs.</p></div>
+  </div>
+  <p class="by">Found a bug or have an idea for the app? Use <b>Report a problem</b> inside it, or tell us in the Discord.</p>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrapper">
+    <div class="foot-grid">
+      <div>
+        <div class="name">Phantom Bloodline</div>
+        <p>Born of blood, veins and shadows. A community for players and streamers.</p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="index.html#games">Games</a><a href="index.html#creators">Creators</a><a href="index.html#news">News</a><a href="index.html#vip">P‑B VIP</a><a href="index.html#rules">Rules</a><a href="index.html#ranks">Team</a><a href="index.html#staff">Staff</a>
+        <a href="streamers.html">Streamers</a><a href="events.html">Events</a><a href="suggest.html">Suggestions</a><a href="software.html">Software</a><a href="welcome.html">Welcome tour</a><a href="roster.html">Roster</a><a href="former-members.html">Alumni</a><a href="faq.html">FAQ</a><a href="status.html">Bot status</a><a href="blacklist.html">Blacklist</a><a href="appeal.html">Appeal</a>
+      </nav>
+    </div>
+    <div class="foot-copy"><span>© 2026 Phantom Bloodline. All rights reserved.</span><span>Founded 2024</span></div>
+  </div>
+</footer>
+
+<div id="cookie-banner" role="dialog" aria-label="Cookie notice">
+  <p class="cookie-text">We use cookies to improve your experience. By continuing, you agree to our use of cookies. <a href="#">Learn more</a></p>
+  <div class="cookie-btns">
+    <button class="cookie-btn cookie-accept" onclick="acceptCookies()">Accept</button>
+    <button class="cookie-btn" onclick="declineCookies()">Decline</button>
+  </div>
+</div>
+<button class="to-top" id="to-top" aria-label="Back to top" onclick="window.scrollTo({top:0})">↑</button>
+
+<script src="pb-ui.js?v=1"></script>
+</body>
+</html>
