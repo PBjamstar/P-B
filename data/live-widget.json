@@ -1,15 +1,10 @@
 {
-  "updatedAt": "2026-12-17T09:54:38.071Z",
-  "online": 32,
+  "updatedAt": "2026-12-17T09:59:38.085Z",
+  "online": 31,
   "members": 240,
   "voice": {
-    "people": 1,
-    "channels": [
-      {
-        "name": "🎮 Gaming 1",
-        "count": 1
-      }
-    ]
+    "people": 0,
+    "channels": []
   },
   "lfg": [],
   "events": []
