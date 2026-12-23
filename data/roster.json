@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-23T13:14:32.801Z",
-  "totalMembers": 49,
+  "updatedAt": "2026-12-23T14:09:32.633Z",
+  "totalMembers": 48,
   "trialCount": 0,
   "guildName": "P-B x Phantom Bloodline",
   "guildIcon": "https://cdn.discordapp.com/icons/1206571308456878100/e1cc24c334d945424b974f52ba89e727.webp?size=128",
-  "approximateMemberCount": 240,
-  "approximatePresenceCount": 42,
+  "approximateMemberCount": 239,
+  "approximatePresenceCount": 48,
   "ranks": [
     {
       "id": "1414318647836676146",
@@ -234,13 +234,6 @@
           "isTrial": false
         },
         {
-          "id": "910606291792175104",
-          "username": "k1_tsune13",
-          "displayName": "P-B x k1_tsune13",
-          "avatar": "https://cdn.discordapp.com/avatars/910606291792175104/b4835ef76b191cef8931c8dc25451150.webp?size=64",
-          "isTrial": false
-        },
-        {
           "id": "953949958262898728",
           "username": "kidzz_3107",
           "displayName": "P-B x kidzz",
@@ -388,7 +381,7 @@
           "isTrial": false
         }
       ],
-      "count": 42
+      "count": 41
     }
   ]
 }
