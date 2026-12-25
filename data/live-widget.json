@@ -1,10 +1,15 @@
 {
-  "updatedAt": "2026-12-25T11:04:14.632Z",
-  "online": 44,
+  "updatedAt": "2026-12-25T11:34:14.669Z",
+  "online": 46,
   "members": 238,
   "voice": {
-    "people": 0,
-    "channels": []
+    "people": 1,
+    "channels": [
+      {
+        "name": "𝐆𝐥𝐨𝐛𝐚𝐥 𝐕𝐨𝐢𝐜𝐞 #𝟐 🌍",
+        "count": 1
+      }
+    ]
   },
   "lfg": [],
   "events": []
